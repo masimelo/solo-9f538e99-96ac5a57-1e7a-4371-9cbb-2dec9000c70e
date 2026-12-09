@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>线阵测光模块 · Icarus 逐拍仿真与 Yosys LUT4 核对</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div>
+      <h1>线阵相机补光测光模块 <span class="tag">单时钟 · 可综合 Verilog</span></h1>
+      <p class="sub">256 像素/行 · 高 5 位分 32 档 · 第 128 / 244 暗像素档位 · 收齐后 6 拍内回报（≤8）· 双直方图乒乓支持 0 空拍背靠背</p>
+    </div>
+    <div id="env-status" class="env-status">正在检测工具链…</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 综合结果摘要 -->
+  <section id="synth-panel" class="card synth-panel" hidden>
+    <div class="card-head">
+      <h2>Yosys → 4 输入 LUT 综合核对</h2>
+      <span id="synth-verdict" class="badge"></span>
+    </div>
+    <div id="synth-chips" class="chips"></div>
+    <details class="synth-details">
+      <summary>查看综合报告全文（synth_report.txt）</summary>
+      <pre id="synth-report"></pre>
+    </details>
+  </section>
+
+  <!-- 样例选择与运行 -->
+  <section class="card">
+    <div class="card-head">
+      <h2>1. 选择样例并调用 Icarus Verilog 仿真</h2>
+    </div>
+    <div id="sample-cards" class="sample-cards">
+      <div class="loading">正在加载样例…</div>
+    </div>
+    <div class="run-bar">
+      <button id="run-btn" class="btn-primary" disabled>▶ 运行 Icarus 仿真</button>
+      <span id="run-status" class="run-status"></span>
+      <a id="vcd-link" class="btn-ghost" href="#" hidden target="_blank">下载 wave.vcd（GTKWave）</a>
+    </div>
+    <p class="hint">后端每次运行都会重新执行 <code>iverilog</code> 编译 <code>rtl/metering.v</code> + <code>sim/tb_trace.v</code>，再用 <code>vvp</code> 跑出逐拍 <code>trace.csv</code>，并由 Python 黄金模型核对周期、行号与两档。</p>
+  </section>
+
+  <!-- 核对结果 -->
+  <section id="verdict-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>2. 自动核对结果</h2>
+      <span id="verdict-banner" class="badge"></span>
+    </div>
+    <div id="pivotal-box" class="pivotal" hidden></div>
+    <ul id="check-list" class="check-list"></ul>
+  </section>
+
+  <!-- 回报 -->
+  <section id="report-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>3. 回报记录（每行一次）</h2>
+      <span class="hint">report_valid 为单拍脉冲，固定在末像素后第 6 拍</span>
+    </div>
+    <div class="table-scroll">
+      <table id="report-table" class="data-table report-table">
+        <thead><tr>
+          <th>行号</th><th>末像素拍 e</th><th>回报拍 r</th><th>延迟 r−e</th>
+          <th>第128档</th><th>档值范围</th><th>第244档</th><th>档值范围</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 波形 -->
+  <section id="wave-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>4. 逐拍波形（SVG）</h2>
+      <div class="wave-controls">
+        <button class="btn-mini" data-zoom="out">− 缩小</button>
+        <button class="btn-mini" data-zoom="in">+ 放大</button>
+        <button class="btn-mini" data-pan="-40">◀ 平移</button>
+        <button class="btn-mini" data-pan="40">平移 ▶</button>
+        <label>起 <input id="w-start" type="number" min="0"></label>
+        <label>止 <input id="w-end" type="number" min="0"></label>
+        <button id="w-apply" class="btn-mini">应用窗口</button>
+        <select id="w-preset" class="btn-mini">
+          <option value="">关键窗口预设…</option>
+        </select>
+      </div>
+    </div>
+    <div id="wave-legend" class="wave-legend"></div>
+    <div class="wave-scroll">
+      <svg id="wave-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <p class="hint">点击波形中任一周期列可在下方逐拍表中定位；完整波形请下载 VCD 用 GTKWave 打开。</p>
+  </section>
+
+  <!-- 逐拍表 -->
+  <section id="cycle-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>5. 逐拍输入与回报</h2>
+      <div class="table-controls">
+        <label class="switch"><input id="key-only" type="checkbox"> 仅看关键拍（复位/行首/回报/流水线）</label>
+        <label>定位回报：
+          <select id="goto-report"><option value="">—</option></select>
+        </label>
+        <span id="row-count" class="hint"></span>
+      </div>
+    </div>
+    <div class="table-scroll cycle-scroll">
+      <table id="cycle-table" class="data-table cycle-table">
+        <thead><tr>
+          <th>拍</th><th>rst</th><th>sof</th><th>pixel<br>hex</th><th>pixel<br>dec</th>
+          <th>亮度档<br>bin</th><th>rx_act</th><th>pix_cnt</th><th>bank</th>
+          <th>row_id</th><th>q_tick</th><th>report<br>valid</th><th>report<br>row</th>
+          <th>bin128</th><th>bin244</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>交付物：<code>rtl/metering.v</code>（核心） · <code>sim/</code>（向量/测试台/核对） · <code>scripts/synth_check.py</code>（Yosys LUT4 深度核对） · <code>Dockerfile</code> + <code>docker-compose.yml</code></p>
+    <p>启动网页：<code>docker compose up --build</code> 然后打开 http://localhost:8000 ；命令行全量自检：<code>bash scripts/run_all.sh</code></p>
+  </footer>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

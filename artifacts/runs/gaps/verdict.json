@@ -1,0 +1,155 @@
+{
+  "pass": true,
+  "items": [
+    {
+      "name": "trace 拍数等于样例拍数",
+      "ok": true,
+      "detail": "trace=818 expected=818"
+    },
+    {
+      "name": "trace 输入与向量逐拍一致",
+      "ok": true,
+      "detail": "不一致拍: []"
+    },
+    {
+      "name": "report_valid 均为单拍脉冲且无连续拉高",
+      "ok": true,
+      "detail": "连续脉冲拍: []"
+    },
+    {
+      "name": "回报条数与黄金模型一致",
+      "ok": true,
+      "detail": "observed=3 expected=3"
+    },
+    {
+      "name": "回报周期/行号/档位与黄金模型完全一致",
+      "ok": true,
+      "detail": "{\"observed\": [{\"cycle\": 266, \"row\": 1, \"bin128\": 15, \"bin244\": 30}, {\"cycle\": 533, \"row\": 2, \"bin128\": 18, \"bin244\": 30}, {\"cycle\": 800, \"row\": 3, \"bin128\": 15, \"bin244\": 29}], \"expected\": [{\"cycle\": 266, \"row\": 1, \"bin128\": 15, \"bin244\": 30}, {\"cycle\": 533, \"row\": 2, \"bin128\": 18, \"bin244\": 30}, {\"cycle\": 800, \"row\": 3, \"bin128\": 15, \"bin244\": 29}]}"
+    },
+    {
+      "name": "第1行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=260 report=266 latency=6"
+    },
+    {
+      "name": "第1行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第1行档位独立重算正确 (b128=15,b244=30)",
+      "ok": true,
+      "detail": "recompute=(15, 30) expected=(15,30)"
+    },
+    {
+      "name": "第2行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=527 report=533 latency=6"
+    },
+    {
+      "name": "第2行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第2行档位独立重算正确 (b128=18,b244=30)",
+      "ok": true,
+      "detail": "recompute=(18, 30) expected=(18,30)"
+    },
+    {
+      "name": "第3行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=794 report=800 latency=6"
+    },
+    {
+      "name": "第3行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第3行档位独立重算正确 (b128=15,b244=29)",
+      "ok": true,
+      "detail": "recompute=(15, 29) expected=(15,29)"
+    },
+    {
+      "name": "复位拍上不产生回报",
+      "ok": true,
+      "detail": "违例回报: []"
+    },
+    {
+      "name": "复位段#0 (拍0..1) 后首个回报行号为 1",
+      "ok": true,
+      "detail": "first_report={'cycle': 266, 'row': 1, 'bin128': 15, 'bin244': 30}"
+    }
+  ],
+  "observed_reports": [
+    {
+      "cycle": 266,
+      "row": 1,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "cycle": 533,
+      "row": 2,
+      "bin128": 18,
+      "bin244": 30
+    },
+    {
+      "cycle": 800,
+      "row": 3,
+      "bin128": 15,
+      "bin244": 29
+    }
+  ],
+  "expected_reports": [
+    {
+      "epoch": 1,
+      "row_id": 1,
+      "start_cycle": 5,
+      "end_cycle": 260,
+      "report_cycle": 266,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "epoch": 1,
+      "row_id": 2,
+      "start_cycle": 272,
+      "end_cycle": 527,
+      "report_cycle": 533,
+      "bin128": 18,
+      "bin244": 30
+    },
+    {
+      "epoch": 1,
+      "row_id": 3,
+      "start_cycle": 539,
+      "end_cycle": 794,
+      "report_cycle": 800,
+      "bin128": 15,
+      "bin244": 29
+    }
+  ],
+  "expected_compare": [
+    {
+      "cycle": 266,
+      "row": 1,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "cycle": 533,
+      "row": 2,
+      "bin128": 18,
+      "bin244": 30
+    },
+    {
+      "cycle": 800,
+      "row": 3,
+      "bin128": 15,
+      "bin244": 29
+    }
+  ],
+  "pivotal": null
+}

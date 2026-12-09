@@ -1,0 +1,111 @@
+{
+  "tool": "Yosys 0.23 (Debian bookworm package) + ABC; flow: read_verilog; synth -top metering; abc -lut 4",
+  "constraints": {
+    "max_lut_levels": 24,
+    "max_lut_width": 4
+  },
+  "counts": {
+    "lut4_or_smaller_cells": 3471,
+    "lut_width_distribution": {
+      "1": 2,
+      "2": 416,
+      "3": 1109,
+      "4": 1944
+    },
+    "ff_cells": 949,
+    "latch_cells": 0,
+    "latch_cell_details": [],
+    "non_lut_combo_cells": {},
+    "yosys_check_problems": {
+      "metering": 0
+    },
+    "latch_mentions_in_log": 107
+  },
+  "depth": {
+    "max_comb_lut_levels": 12,
+    "limit": 24,
+    "pass": true,
+    "worst_endpoint_net": 256,
+    "worst_path_lut_count": 12,
+    "worst_path_cells": [
+      {
+        "net": 449,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26224",
+        "type": "$lut",
+        "depth_here": 1
+      },
+      {
+        "net": 558,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26265",
+        "type": "$lut",
+        "depth_here": 2
+      },
+      {
+        "net": 556,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26263",
+        "type": "$lut",
+        "depth_here": 3
+      },
+      {
+        "net": 549,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26262",
+        "type": "$lut",
+        "depth_here": 4
+      },
+      {
+        "net": 553,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26261",
+        "type": "$lut",
+        "depth_here": 5
+      },
+      {
+        "net": 3809,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$28802",
+        "type": "$lut",
+        "depth_here": 6
+      },
+      {
+        "net": 481,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$28787",
+        "type": "$lut",
+        "depth_here": 7
+      },
+      {
+        "net": 478,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26233",
+        "type": "$lut",
+        "depth_here": 8
+      },
+      {
+        "net": 261,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26232",
+        "type": "$lut",
+        "depth_here": 9
+      },
+      {
+        "net": 258,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26125",
+        "type": "$lut",
+        "depth_here": 10
+      },
+      {
+        "net": 254,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26124",
+        "type": "$lut",
+        "depth_here": 11
+      },
+      {
+        "net": 256,
+        "cell": "$abc$25949$auto$blifparse.cc:525:parse_blif$26123",
+        "type": "$lut",
+        "depth_here": 12
+      }
+    ]
+  },
+  "verdict": {
+    "no_latches": true,
+    "all_lut_width_le_4": true,
+    "max_depth_le_24": true,
+    "all_pass": true
+  }
+}

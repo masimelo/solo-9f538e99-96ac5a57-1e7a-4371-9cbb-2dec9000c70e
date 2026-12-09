@@ -1,0 +1,31 @@
+Yosys LUT4 综合核对报告 — metering.v
+========================================================
+流程: Yosys 0.23 (Debian bookworm package) + ABC; flow: read_verilog; synth -top metering; abc -lut 4
+LUT 单元总数            : 3471
+LUT 宽度分布(输入数:个数): {1: 2, 2: 416, 3: 1109, 4: 1944}
+触发器单元数            : 949
+锁存器单元数            : 0
+Yosys check 问题数      : {'metering': 0}
+未映射为 LUT 的组合单元 : 无
+最长组合路径 LUT 级数  : 12 (上限 24)
+最长路径经过 LUT 数     : 12
+
+约束核对:
+  [PASS] 综合后无锁存器
+  [PASS] 组合逻辑全部映射为 <=4 输入 LUT
+  [PASS] 最长组合路径 <= 24 级
+  [PASS] 总体
+
+最长路径单元序列（从起点到终点，节选前 24 个）:
+  01. $lut     net=449 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26224
+  02. $lut     net=558 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26265
+  03. $lut     net=556 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26263
+  04. $lut     net=549 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26262
+  05. $lut     net=553 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26261
+  06. $lut     net=3809 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$28802
+  07. $lut     net=481 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$28787
+  08. $lut     net=478 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26233
+  09. $lut     net=261 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26232
+  10. $lut     net=258 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26125
+  11. $lut     net=254 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26124
+  12. $lut     net=256 cell=$abc$25949$auto$blifparse.cc:525:parse_blif$26123

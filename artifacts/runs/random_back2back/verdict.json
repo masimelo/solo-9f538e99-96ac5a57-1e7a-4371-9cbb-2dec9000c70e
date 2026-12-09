@@ -1,0 +1,263 @@
+{
+  "pass": true,
+  "items": [
+    {
+      "name": "trace 拍数等于样例拍数",
+      "ok": true,
+      "detail": "trace=1551 expected=1551"
+    },
+    {
+      "name": "trace 输入与向量逐拍一致",
+      "ok": true,
+      "detail": "不一致拍: []"
+    },
+    {
+      "name": "report_valid 均为单拍脉冲且无连续拉高",
+      "ok": true,
+      "detail": "连续脉冲拍: []"
+    },
+    {
+      "name": "回报条数与黄金模型一致",
+      "ok": true,
+      "detail": "observed=6 expected=6"
+    },
+    {
+      "name": "回报周期/行号/档位与黄金模型完全一致",
+      "ok": true,
+      "detail": "{\"observed\": [{\"cycle\": 264, \"row\": 1, \"bin128\": 17, \"bin244\": 30}, {\"cycle\": 520, \"row\": 2, \"bin128\": 15, \"bin244\": 29}, {\"cycle\": 776, \"row\": 3, \"bin128\": 16, \"bin244\": 30}, {\"cycle\": 1032, \"row\": 4, \"bin128\": 15, \"bin244\": 30}, {\"cycle\": 1288, \"row\": 5, \"bin128\": 14, \"bin244\": 30}, {\"cycle\": 1544, \"row\": 6, \"bin128\": 15, \"bin244\": 30}], \"expected\": [{\"cycle\": 264, \"row\": 1, \"bin128\": 17, \"bin244\": 30}, {\"cycle\": 520, \"row\": 2, \"bin128\": 15, \"bin244\": 29}, {\"cycle\": 776, \"row\": 3, \"bin128\": 16, \"bin244\": 30}, {\"cycle\": 1032, \"row\": 4, \"bin128\": 15, \"bin244\": 30}, {\"cycle\": 1288, \"row\": 5, \"bin128\": 14, \"bin244\": 30}, {\"cycle\": 1544, \"row\": 6, \"bin128\": 15, \"bin244\": 30}]}"
+    },
+    {
+      "name": "第1行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=258 report=264 latency=6"
+    },
+    {
+      "name": "第1行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第1行档位独立重算正确 (b128=17,b244=30)",
+      "ok": true,
+      "detail": "recompute=(17, 30) expected=(17,30)"
+    },
+    {
+      "name": "第2行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=514 report=520 latency=6"
+    },
+    {
+      "name": "第2行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第2行档位独立重算正确 (b128=15,b244=29)",
+      "ok": true,
+      "detail": "recompute=(15, 29) expected=(15,29)"
+    },
+    {
+      "name": "第3行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=770 report=776 latency=6"
+    },
+    {
+      "name": "第3行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第3行档位独立重算正确 (b128=16,b244=30)",
+      "ok": true,
+      "detail": "recompute=(16, 30) expected=(16,30)"
+    },
+    {
+      "name": "第4行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=1026 report=1032 latency=6"
+    },
+    {
+      "name": "第4行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第4行档位独立重算正确 (b128=15,b244=30)",
+      "ok": true,
+      "detail": "recompute=(15, 30) expected=(15,30)"
+    },
+    {
+      "name": "第5行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=1282 report=1288 latency=6"
+    },
+    {
+      "name": "第5行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第5行档位独立重算正确 (b128=14,b244=30)",
+      "ok": true,
+      "detail": "recompute=(14, 30) expected=(14,30)"
+    },
+    {
+      "name": "第6行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=1538 report=1544 latency=6"
+    },
+    {
+      "name": "第6行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第6行档位独立重算正确 (b128=15,b244=30)",
+      "ok": true,
+      "detail": "recompute=(15, 30) expected=(15,30)"
+    },
+    {
+      "name": "复位拍上不产生回报",
+      "ok": true,
+      "detail": "违例回报: []"
+    },
+    {
+      "name": "复位段#0 (拍0..1) 后首个回报行号为 1",
+      "ok": true,
+      "detail": "first_report={'cycle': 264, 'row': 1, 'bin128': 17, 'bin244': 30}"
+    }
+  ],
+  "observed_reports": [
+    {
+      "cycle": 264,
+      "row": 1,
+      "bin128": 17,
+      "bin244": 30
+    },
+    {
+      "cycle": 520,
+      "row": 2,
+      "bin128": 15,
+      "bin244": 29
+    },
+    {
+      "cycle": 776,
+      "row": 3,
+      "bin128": 16,
+      "bin244": 30
+    },
+    {
+      "cycle": 1032,
+      "row": 4,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "cycle": 1288,
+      "row": 5,
+      "bin128": 14,
+      "bin244": 30
+    },
+    {
+      "cycle": 1544,
+      "row": 6,
+      "bin128": 15,
+      "bin244": 30
+    }
+  ],
+  "expected_reports": [
+    {
+      "epoch": 1,
+      "row_id": 1,
+      "start_cycle": 3,
+      "end_cycle": 258,
+      "report_cycle": 264,
+      "bin128": 17,
+      "bin244": 30
+    },
+    {
+      "epoch": 1,
+      "row_id": 2,
+      "start_cycle": 259,
+      "end_cycle": 514,
+      "report_cycle": 520,
+      "bin128": 15,
+      "bin244": 29
+    },
+    {
+      "epoch": 1,
+      "row_id": 3,
+      "start_cycle": 515,
+      "end_cycle": 770,
+      "report_cycle": 776,
+      "bin128": 16,
+      "bin244": 30
+    },
+    {
+      "epoch": 1,
+      "row_id": 4,
+      "start_cycle": 771,
+      "end_cycle": 1026,
+      "report_cycle": 1032,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "epoch": 1,
+      "row_id": 5,
+      "start_cycle": 1027,
+      "end_cycle": 1282,
+      "report_cycle": 1288,
+      "bin128": 14,
+      "bin244": 30
+    },
+    {
+      "epoch": 1,
+      "row_id": 6,
+      "start_cycle": 1283,
+      "end_cycle": 1538,
+      "report_cycle": 1544,
+      "bin128": 15,
+      "bin244": 30
+    }
+  ],
+  "expected_compare": [
+    {
+      "cycle": 264,
+      "row": 1,
+      "bin128": 17,
+      "bin244": 30
+    },
+    {
+      "cycle": 520,
+      "row": 2,
+      "bin128": 15,
+      "bin244": 29
+    },
+    {
+      "cycle": 776,
+      "row": 3,
+      "bin128": 16,
+      "bin244": 30
+    },
+    {
+      "cycle": 1032,
+      "row": 4,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "cycle": 1288,
+      "row": 5,
+      "bin128": 14,
+      "bin244": 30
+    },
+    {
+      "cycle": 1544,
+      "row": 6,
+      "bin128": 15,
+      "bin244": 30
+    }
+  ],
+  "pivotal": null
+}

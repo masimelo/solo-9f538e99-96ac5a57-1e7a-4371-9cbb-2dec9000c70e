@@ -1,0 +1,8 @@
+.git/
+.gitignore
+artifacts/
+**/__pycache__/
+*.pyc
+*.pyo
+*.vvp
+.DS_Store

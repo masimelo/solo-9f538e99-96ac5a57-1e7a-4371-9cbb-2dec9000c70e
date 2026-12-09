@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+# 网页临时仿真目录（CLI 产物 artifacts/runs 与综合报告保留入库/工作区）
+/tmp/

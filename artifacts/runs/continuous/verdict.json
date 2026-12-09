@@ -1,0 +1,207 @@
+{
+  "pass": true,
+  "items": [
+    {
+      "name": "trace 拍数等于样例拍数",
+      "ok": true,
+      "detail": "trace=1043 expected=1043"
+    },
+    {
+      "name": "trace 输入与向量逐拍一致",
+      "ok": true,
+      "detail": "不一致拍: []"
+    },
+    {
+      "name": "report_valid 均为单拍脉冲且无连续拉高",
+      "ok": true,
+      "detail": "连续脉冲拍: []"
+    },
+    {
+      "name": "回报条数与黄金模型一致",
+      "ok": true,
+      "detail": "observed=4 expected=4"
+    },
+    {
+      "name": "回报周期/行号/档位与黄金模型完全一致",
+      "ok": true,
+      "detail": "{\"observed\": [{\"cycle\": 266, \"row\": 1, \"bin128\": 0, \"bin244\": 5}, {\"cycle\": 522, \"row\": 2, \"bin128\": 15, \"bin244\": 30}, {\"cycle\": 778, \"row\": 3, \"bin128\": 16, \"bin244\": 29}, {\"cycle\": 1034, \"row\": 4, \"bin128\": 2, \"bin244\": 12}], \"expected\": [{\"cycle\": 266, \"row\": 1, \"bin128\": 0, \"bin244\": 5}, {\"cycle\": 522, \"row\": 2, \"bin128\": 15, \"bin244\": 30}, {\"cycle\": 778, \"row\": 3, \"bin128\": 16, \"bin244\": 29}, {\"cycle\": 1034, \"row\": 4, \"bin128\": 2, \"bin244\": 12}]}"
+    },
+    {
+      "name": "第1行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=260 report=266 latency=6"
+    },
+    {
+      "name": "第1行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第1行档位独立重算正确 (b128=0,b244=5)",
+      "ok": true,
+      "detail": "recompute=(0, 5) expected=(0,5)"
+    },
+    {
+      "name": "第2行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=516 report=522 latency=6"
+    },
+    {
+      "name": "第2行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第2行档位独立重算正确 (b128=15,b244=30)",
+      "ok": true,
+      "detail": "recompute=(15, 30) expected=(15,30)"
+    },
+    {
+      "name": "第3行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=772 report=778 latency=6"
+    },
+    {
+      "name": "第3行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第3行档位独立重算正确 (b128=16,b244=29)",
+      "ok": true,
+      "detail": "recompute=(16, 29) expected=(16,29)"
+    },
+    {
+      "name": "第4行回报延迟 6 拍 <= 8",
+      "ok": true,
+      "detail": "end=1028 report=1034 latency=6"
+    },
+    {
+      "name": "第4行固定延迟等于设计值 6",
+      "ok": true,
+      "detail": "latency=6"
+    },
+    {
+      "name": "第4行档位独立重算正确 (b128=2,b244=12)",
+      "ok": true,
+      "detail": "recompute=(2, 12) expected=(2,12)"
+    },
+    {
+      "name": "复位拍上不产生回报",
+      "ok": true,
+      "detail": "违例回报: []"
+    },
+    {
+      "name": "复位段#0 (拍0..2) 后首个回报行号为 1",
+      "ok": true,
+      "detail": "first_report={'cycle': 266, 'row': 1, 'bin128': 0, 'bin244': 5}"
+    },
+    {
+      "name": "首行末像素计入后至少改变一个分位档",
+      "ok": true,
+      "detail": "without=(5,5) with=(0,5) changed=['bin128']"
+    }
+  ],
+  "observed_reports": [
+    {
+      "cycle": 266,
+      "row": 1,
+      "bin128": 0,
+      "bin244": 5
+    },
+    {
+      "cycle": 522,
+      "row": 2,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "cycle": 778,
+      "row": 3,
+      "bin128": 16,
+      "bin244": 29
+    },
+    {
+      "cycle": 1034,
+      "row": 4,
+      "bin128": 2,
+      "bin244": 12
+    }
+  ],
+  "expected_reports": [
+    {
+      "epoch": 1,
+      "row_id": 1,
+      "start_cycle": 5,
+      "end_cycle": 260,
+      "report_cycle": 266,
+      "bin128": 0,
+      "bin244": 5
+    },
+    {
+      "epoch": 1,
+      "row_id": 2,
+      "start_cycle": 261,
+      "end_cycle": 516,
+      "report_cycle": 522,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "epoch": 1,
+      "row_id": 3,
+      "start_cycle": 517,
+      "end_cycle": 772,
+      "report_cycle": 778,
+      "bin128": 16,
+      "bin244": 29
+    },
+    {
+      "epoch": 1,
+      "row_id": 4,
+      "start_cycle": 773,
+      "end_cycle": 1028,
+      "report_cycle": 1034,
+      "bin128": 2,
+      "bin244": 12
+    }
+  ],
+  "expected_compare": [
+    {
+      "cycle": 266,
+      "row": 1,
+      "bin128": 0,
+      "bin244": 5
+    },
+    {
+      "cycle": 522,
+      "row": 2,
+      "bin128": 15,
+      "bin244": 30
+    },
+    {
+      "cycle": 778,
+      "row": 3,
+      "bin128": 16,
+      "bin244": 29
+    },
+    {
+      "cycle": 1034,
+      "row": 4,
+      "bin128": 2,
+      "bin244": 12
+    }
+  ],
+  "pivotal": {
+    "last_pixel": 0,
+    "last_pixel_bin": 0,
+    "bin128_without_last": 5,
+    "bin244_without_last": 5,
+    "bin128_with_last": 0,
+    "bin244_with_last": 5,
+    "changed_bins": [
+      "bin128"
+    ],
+    "ok": true
+  }
+}

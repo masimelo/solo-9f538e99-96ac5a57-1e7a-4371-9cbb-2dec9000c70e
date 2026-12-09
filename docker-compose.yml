@@ -1,0 +1,31 @@
+services:
+  # 网页：选择“连续行 / 行中复位”样例，由容器内 Icarus Verilog 实时仿真，
+  # 浏览器逐拍查看输入、内部流水线与回报，并可下载 VCD。
+  web:
+    build: .
+    image: metering-metering-web:latest
+    container_name: metering-web
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5).status==200 else 1)"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 20s
+
+  # 可选：在容器内重跑 Yosys LUT4 综合与深度/锁存器核对，
+  # 结果输出到宿主机 ./artifacts。
+  #   docker compose run --rm synth
+  synth:
+    build: .
+    image: metering-metering-web:latest
+    container_name: metering-synth
+    profiles: ["synth"]
+    command: ["python3", "scripts/synth_check.py"]
+    volumes:
+      - ./artifacts:/app/artifacts

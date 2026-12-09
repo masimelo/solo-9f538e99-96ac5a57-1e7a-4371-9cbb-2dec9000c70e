@@ -1,0 +1,178 @@
+{
+  "scenarios": [
+    {
+      "name": "continuous",
+      "title": "连续行（4 行背靠背）",
+      "pass": true,
+      "cycles": 1043,
+      "reports": [
+        {
+          "cycle": 266,
+          "row": 1,
+          "bin128": 0,
+          "bin244": 5
+        },
+        {
+          "cycle": 522,
+          "row": 2,
+          "bin128": 15,
+          "bin244": 30
+        },
+        {
+          "cycle": 778,
+          "row": 3,
+          "bin128": 16,
+          "bin244": 29
+        },
+        {
+          "cycle": 1034,
+          "row": 4,
+          "bin128": 2,
+          "bin244": 12
+        }
+      ],
+      "pivotal": {
+        "last_pixel": 0,
+        "last_pixel_bin": 0,
+        "bin128_without_last": 5,
+        "bin244_without_last": 5,
+        "bin128_with_last": 0,
+        "bin244_with_last": 5,
+        "changed_bins": [
+          "bin128"
+        ],
+        "ok": true
+      },
+      "failed_items": []
+    },
+    {
+      "name": "mid_reset",
+      "title": "行中复位",
+      "pass": true,
+      "cycles": 662,
+      "reports": [
+        {
+          "cycle": 397,
+          "row": 1,
+          "bin128": 15,
+          "bin244": 30
+        },
+        {
+          "cycle": 653,
+          "row": 2,
+          "bin128": 15,
+          "bin244": 31
+        }
+      ],
+      "pivotal": null,
+      "failed_items": []
+    },
+    {
+      "name": "random_back2back",
+      "title": "自检：6 行随机背靠背",
+      "pass": true,
+      "cycles": 1551,
+      "reports": [
+        {
+          "cycle": 264,
+          "row": 1,
+          "bin128": 17,
+          "bin244": 30
+        },
+        {
+          "cycle": 520,
+          "row": 2,
+          "bin128": 15,
+          "bin244": 29
+        },
+        {
+          "cycle": 776,
+          "row": 3,
+          "bin128": 16,
+          "bin244": 30
+        },
+        {
+          "cycle": 1032,
+          "row": 4,
+          "bin128": 15,
+          "bin244": 30
+        },
+        {
+          "cycle": 1288,
+          "row": 5,
+          "bin128": 14,
+          "bin244": 30
+        },
+        {
+          "cycle": 1544,
+          "row": 6,
+          "bin128": 15,
+          "bin244": 30
+        }
+      ],
+      "pivotal": null,
+      "failed_items": []
+    },
+    {
+      "name": "gaps",
+      "title": "自检：行间有空拍",
+      "pass": true,
+      "cycles": 818,
+      "reports": [
+        {
+          "cycle": 266,
+          "row": 1,
+          "bin128": 15,
+          "bin244": 30
+        },
+        {
+          "cycle": 533,
+          "row": 2,
+          "bin128": 18,
+          "bin244": 30
+        },
+        {
+          "cycle": 800,
+          "row": 3,
+          "bin128": 15,
+          "bin244": 29
+        }
+      ],
+      "pivotal": null,
+      "failed_items": []
+    },
+    {
+      "name": "reset_during_report",
+      "title": "自检：回报窗口内复位",
+      "pass": true,
+      "cycles": 539,
+      "reports": [
+        {
+          "cycle": 530,
+          "row": 1,
+          "bin128": 13,
+          "bin244": 30
+        }
+      ],
+      "pivotal": null,
+      "failed_items": []
+    },
+    {
+      "name": "reset_at_report_cycle",
+      "title": "自检：复位覆盖回报拍",
+      "pass": true,
+      "cycles": 540,
+      "reports": [
+        {
+          "cycle": 533,
+          "row": 1,
+          "bin128": 15,
+          "bin244": 30
+        }
+      ],
+      "pivotal": null,
+      "failed_items": []
+    }
+  ],
+  "all_pass": true
+}

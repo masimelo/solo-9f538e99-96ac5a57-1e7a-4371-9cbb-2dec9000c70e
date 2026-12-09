@@ -1,0 +1,11 @@
+# synth.ys — 将 rtl/metering.v 综合并映射为 4 输入 LUT
+# 由 scripts/synth_check.py 调用（cwd=仓库根目录）。
+# 标准流程：synth 完成 RTL 优化与通用门级映射；随后用 ABC 重新映射到 4 输入 LUT。
+# 最后 stat 打印单元统计，write_json 供 scripts/synth_check.py 做
+# “无锁存器 / LUT4 数量 / 最长组合路径级数”核对。
+read_verilog rtl/metering.v
+synth -top metering
+abc -lut 4
+check
+stat
+write_json artifacts/metering_lut4.json
