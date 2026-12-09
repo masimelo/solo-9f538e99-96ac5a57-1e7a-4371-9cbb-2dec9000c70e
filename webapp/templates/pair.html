@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双波段线阵配对模块 · Icarus 逐拍仿真与 Yosys 核对</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div>
+      <h1>双波段线阵相机 · 同位置灰度配对 <span class="tag">row_pair.v · 单时钟 · 可综合</span></h1>
+      <p class="sub">两路共用像素时钟 · 每路 256 像素/行 · 行首带编码器行号 · 同行行首错位 ≤8 拍 · 较晚行首后第 2 拍起每拍一对共 256 对 · 缺路在行首后第 9 拍告警 · 像素暂存合计 20 字节 · 无锁存器</p>
+      <nav class="topnav">
+        <a class="nav-link" href="/">← ① 单通道测光 metering（原端口/时序保留）</a>
+        <a class="nav-link active" href="/pair">② 双波段配对 row_pair（本页）</a>
+      </nav>
+    </div>
+    <div id="env-status" class="env-status">正在检测工具链…</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 综合/存储核对摘要 -->
+  <section id="pair-synth-panel" class="card synth-panel" hidden>
+    <div class="card-head">
+      <h2>Yosys → 4 输入 LUT 综合与 20 字节暂存核对（row_pair.v）</h2>
+      <span id="pair-synth-verdict" class="badge"></span>
+    </div>
+    <div id="pair-synth-chips" class="chips"></div>
+    <details class="synth-details">
+      <summary>查看综合报告全文（pair_synth_report.txt）</summary>
+      <pre id="pair-synth-report"></pre>
+    </details>
+  </section>
+
+  <!-- 样例选择与运行 -->
+  <section class="card">
+    <div class="card-head">
+      <h2>1. 选择连续扫描样例并调用 Icarus Verilog 仿真</h2>
+    </div>
+    <div id="pair-sample-cards" class="sample-cards">
+      <div class="loading">正在加载样例…</div>
+    </div>
+    <div class="run-bar">
+      <button id="pair-run-btn" class="btn-primary" disabled>▶ 运行配对仿真</button>
+      <span id="pair-run-status" class="run-status"></span>
+      <a id="pair-vcd-link" class="btn-ghost" href="#" hidden target="_blank">下载 wave.vcd（GTKWave）</a>
+    </div>
+    <p class="hint">后端每次重新执行 <code>iverilog -g2001</code> 编译 <code>rtl/row_pair.v</code> + <code>sim/tb_pair.v</code>，
+      跑出 33 列逐拍 <code>pair_trace.csv</code>，并用 <code>sim/pair_vectors.py</code> 的逐拍黄金模型（FIFO/超时/引擎镜像）整行核对。</p>
+  </section>
+
+  <!-- 核对结果 -->
+  <section id="pair-verdict-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>2. 自动核对结果</h2>
+      <span id="pair-verdict-banner" class="badge"></span>
+    </div>
+    <ul id="pair-check-list" class="check-list"></ul>
+  </section>
+
+  <!-- 像素对分组 + 缺行告警 -->
+  <section id="pair-events-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>3. 像素对分组与缺行告警</h2>
+      <span class="hint">完整配对行每组 256 对；告警为单拍脉冲，miss：1=A 缺（仅 B），2=B 缺（仅 A）</span>
+    </div>
+    <div class="event-grid">
+      <div class="table-scroll">
+        <table id="pair-group-table" class="data-table report-table">
+          <thead><tr>
+            <th>行号</th><th>首对拍</th><th>末对拍</th><th>对数</th><th>列序</th><th>首对 A/B</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table id="alarm-table" class="data-table alarm-table">
+          <thead><tr>
+            <th>告警拍</th><th>行号</th><th>缺失通道</th><th>编码</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 波形 -->
+  <section id="pair-wave-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>4. 逐拍波形（SVG）：两路输入 / 像素对 / 告警</h2>
+      <div class="wave-controls">
+        <button class="btn-mini" data-pzoom="out">− 缩小</button>
+        <button class="btn-mini" data-pzoom="in">+ 放大</button>
+        <button class="btn-mini" data-ppan="-40">◀ 平移</button>
+        <button class="btn-mini" data-ppan="40">平移 ▶</button>
+        <label>起 <input id="p-w-start" type="number" min="0"></label>
+        <label>止 <input id="p-w-end" type="number" min="0"></label>
+        <button id="p-w-apply" class="btn-mini">应用窗口</button>
+        <select id="p-w-preset" class="btn-mini">
+          <option value="">关键窗口预设…</option>
+        </select>
+      </div>
+    </div>
+    <div class="wave-legend">
+      <span class="lg-rst">rst 同步复位</span>
+      <span class="lg-sof">A/B 行首 sof（蓝=A，紫=B）</span>
+      <span class="lg-bin">A/B 像素灰度</span>
+      <span class="lg-pair">像素对输出（绿，标注 行:列）</span>
+      <span class="lg-alarm">缺行告警（橙红）</span>
+    </div>
+    <div class="wave-scroll">
+      <svg id="pair-wave-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <p class="hint">点击波形任一周期列可在下方逐拍表定位；预设窗口可直达「8 拍错位首行」「缺行告警」「中途复位」。完整波形请下载 VCD 用 GTKWave 打开。</p>
+  </section>
+
+  <!-- 逐拍表 -->
+  <section id="pair-cycle-panel" class="card" hidden>
+    <div class="card-head">
+      <h2>5. 逐拍：两路输入 · 像素对 · 缺行告警 · 内部状态</h2>
+      <div class="table-controls">
+        <label class="switch"><input id="p-key-only" type="checkbox"> 仅看关键拍（复位/行首/配对/告警）</label>
+        <label>定位事件：
+          <select id="p-goto-event"><option value="">—</option></select>
+        </label>
+        <span id="p-row-count" class="hint"></span>
+      </div>
+    </div>
+    <div class="table-scroll cycle-scroll">
+      <table id="pair-cycle-table" class="data-table pair-cycle-table">
+        <thead><tr>
+          <th>拍</th><th>rst</th>
+          <th>A_sof</th><th>A行</th><th>A像素<br>hex</th>
+          <th>B_sof</th><th>B行</th><th>B像素<br>hex</th>
+          <th>pair<br>valid</th><th>pair<br>row</th><th>col</th>
+          <th>pairA</th><th>pairB</th>
+          <th>alarm<br>valid</th><th>alarm<br>row</th><th>miss</th>
+          <th>pend<br>age</th><th>cntA</th><th>cntB</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>配对交付物：<code>rtl/row_pair.v</code>（核心，20 字节对齐 FIFO） · <code>sim/pair_vectors.py</code>（场景+黄金镜像） · <code>sim/tb_pair.v</code> / <code>sim/run_pair_sim.py</code> / <code>sim/run_pair_check.py</code> · <code>scripts/pair_synth_check.py</code></p>
+    <p>原测光模块 <code>rtl/metering.v</code> 与本页无关改动、端口与回报时序保持不变；首页仍可运行其两组网页样例。启动：<code>docker compose up --build</code> 后打开 http://localhost:8000/pair ；命令行全量自检：<code>bash scripts/run_all.sh</code></p>
+  </footer>
+</main>
+
+<script src="/static/pair.js"></script>
+</body>
+</html>

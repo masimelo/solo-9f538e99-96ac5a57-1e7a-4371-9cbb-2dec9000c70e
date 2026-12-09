@@ -183,3 +183,33 @@ input[type=number] { width: 84px; }
 
 .footer { margin-top: 26px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
 .footer p { margin: 6px 0; }
+
+/* ---------------- 双波段配对页 / 顶部导航 ---------------- */
+.topnav { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+.nav-link {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  border: 1px solid var(--line); background: var(--panel);
+  border-radius: 999px; padding: 5px 14px; transition: border-color .15s, color .15s;
+}
+.nav-link:hover { border-color: var(--accent); color: var(--accent); }
+.nav-link.active { color: #08111f; background: linear-gradient(180deg, #6cb6ff, #3b82f6); border-color: transparent; font-weight: 700; }
+
+.event-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; }
+@media (max-width: 980px) { .event-grid { grid-template-columns: 1fr; } }
+.alarm-table td { text-align: center; }
+.alarm-table tbody tr.row-alarm td { background: rgba(249,115,22,.14); color: #fed7aa; font-weight: 700; }
+
+.pair-cycle-table { min-width: 1180px; }
+.cycle-table tr.row-sof-a td { background: rgba(59,130,246,.14); }
+.cycle-table tr.row-sof-b td { background: rgba(168,85,247,.16); }
+.cycle-table tr.row-pair td { background: rgba(34,197,94,.16); }
+.cycle-table tr.row-pair td:nth-child(10) { color: #bbf7d0; font-weight: 700; }
+.cycle-table tr.row-alarm td { background: rgba(249,115,22,.16); }
+.cycle-table tr.row-alarm td:nth-child(15) { color: #fdba74; font-weight: 900; }
+.cell-a { color: #93c5fd; font-weight: 700; }
+.cell-b { color: #d8b4fe; font-weight: 700; }
+.cell-ok { color: #86efac; font-weight: 700; }
+.cell-alarm { color: #fdba74; font-weight: 900; }
+.lg-pair::before { background: #22c55e; }
+.lg-alarm::before { background: #f97316; }
+.lg-sof::before { background: linear-gradient(90deg,#3b82f6 50%,#a855f7 50%); }

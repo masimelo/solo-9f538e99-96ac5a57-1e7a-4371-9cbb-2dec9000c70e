@@ -1,0 +1,8 @@
+# synth_pair.ys — 将 rtl/row_pair.v 综合并映射为 4 输入 LUT
+# 由 scripts/pair_synth_check.py 调用（cwd=仓库根目录）。
+read_verilog rtl/row_pair.v
+synth -top row_pair
+abc -lut 4
+check
+stat
+write_json artifacts/pair_lut4.json

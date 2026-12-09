@@ -1,0 +1,43 @@
+[pair_fuzz] 编译完成，开始 40 条随机时间线差分测试
+seed0: OK cycles=2879 groups=9 alarms=2
+seed1: OK cycles=1575 groups=5 alarms=1
+seed2: OK cycles=2097 groups=7 alarms=1
+seed3: OK cycles=2105 groups=4 alarms=4
+seed4: OK cycles=2091 groups=4 alarms=4
+seed5: OK cycles=2897 groups=8 alarms=3
+seed6: OK cycles=2099 groups=4 alarms=4
+seed7: OK cycles=2370 groups=5 alarms=4
+seed8: OK cycles=2627 groups=7 alarms=3
+seed9: OK cycles=3127 groups=5 alarms=7
+seed10: OK cycles=1579 groups=5 alarms=1
+seed11: OK cycles=1325 groups=3 alarms=2
+seed12: OK cycles=1838 groups=5 alarms=2
+seed13: OK cycles=1832 groups=5 alarms=2
+seed14: OK cycles=2097 groups=4 alarms=4
+seed15: OK cycles=3150 groups=8 alarms=4
+seed16: OK cycles=2622 groups=8 alarms=2
+seed17: OK cycles=2108 groups=5 alarms=3
+seed18: OK cycles=1592 groups=4 alarms=2
+seed19: OK cycles=2112 groups=6 alarms=2
+seed20: OK cycles=3131 groups=7 alarms=5
+seed21: OK cycles=2113 groups=5 alarms=3
+seed22: OK cycles=2631 groups=7 alarms=3
+seed23: OK cycles=3154 groups=7 alarms=5
+seed24: OK cycles=2873 groups=5 alarms=6
+seed25: OK cycles=1317 groups=3 alarms=2
+seed26: OK cycles=2368 groups=5 alarms=4
+seed27: OK cycles=1591 groups=5 alarms=1
+seed28: OK cycles=2357 groups=6 alarms=3
+seed29: OK cycles=1839 groups=3 alarms=4
+seed30: OK cycles=1837 groups=3 alarms=4
+seed31: OK cycles=1321 groups=4 alarms=1
+seed32: OK cycles=1848 groups=6 alarms=1
+seed33: OK cycles=2351 groups=4 alarms=5
+seed34: OK cycles=1582 groups=4 alarms=2
+seed35: OK cycles=1850 groups=5 alarms=2
+seed36: OK cycles=1580 groups=4 alarms=2
+seed37: OK cycles=3129 groups=6 alarms=6
+seed38: OK cycles=2345 groups=2 alarms=7
+seed39: OK cycles=2095 groups=2 alarms=6
+
+[pair_fuzz] DONE fails=0/40

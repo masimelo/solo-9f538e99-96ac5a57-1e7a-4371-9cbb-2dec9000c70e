@@ -28,6 +28,10 @@ sys.path.insert(0, str(ROOT))
 
 from sim.run_sim import run_sample, VCD_REGISTRY  # noqa: E402
 from sim.vectors import WEB_SAMPLES, sample_meta  # noqa: E402
+from sim.run_pair_sim import (  # noqa: E402
+    run_pair_sample, PAIR_VCD_REGISTRY, pair_web_samples_meta,
+)
+from sim.pair_vectors import WEB_PAIR_SAMPLES  # noqa: E402
 
 WEBAPP_DIR = Path(__file__).resolve().parent
 app = Flask(
@@ -55,6 +59,11 @@ def index():
     return render_template("index.html", samples=WEB_SAMPLES)
 
 
+@app.route("/pair")
+def pair_index():
+    return render_template("pair.html", samples=WEB_PAIR_SAMPLES)
+
+
 @app.route("/api/health")
 def api_health():
     return jsonify({
@@ -62,6 +71,7 @@ def api_health():
         "vvp": bool(shutil.which("vvp")),
         "yosys": _tool_version("yosys", ["-V"]),
         "web_samples": WEB_SAMPLES,
+        "pair_web_samples": WEB_PAIR_SAMPLES,
     })
 
 
@@ -96,6 +106,53 @@ def api_vcd(run_id: str):
 def api_synth():
     depth_path = ROOT / "artifacts" / "synth_depth.json"
     report_path = ROOT / "artifacts" / "synth_report.txt"
+    data = {}
+    if depth_path.exists():
+        data["depth"] = json.loads(depth_path.read_text(encoding="utf-8"))
+    if report_path.exists():
+        data["report_text"] = report_path.read_text(encoding="utf-8")
+    data["available"] = bool(data)
+    return jsonify(data)
+
+
+#------------------------------------------------------------------------------
+# 双波段配对模块 row_pair.v 的网页接口
+#------------------------------------------------------------------------------
+@app.route("/api/pair/samples")
+def api_pair_samples():
+    return jsonify({"samples": pair_web_samples_meta()})
+
+
+@app.route("/api/pair/simulate/<name>", methods=["POST"])
+def api_pair_simulate(name: str):
+    if name not in WEB_PAIR_SAMPLES:
+        return jsonify({"error": f"未知配对样例 {name!r}，"
+                                 f"网页仅提供 {WEB_PAIR_SAMPLES}"}), 404
+    try:
+        result = run_pair_sample(name)
+    except Exception as exc:  # noqa: BLE001
+        app.logger.exception("pair simulation failed")
+        return jsonify({"error": f"{type(exc).__name__}: {exc}"}), 500
+    result.pop("run_dir", None)
+    # 黄金参考逐拍表仅用于后端核对，不下发（trace 已含全部实际列）
+    if isinstance(result.get("check"), dict):
+        result["check"].pop("reference_rows", None)
+    return jsonify(result)
+
+
+@app.route("/api/pair/vcd/<run_id>")
+def api_pair_vcd(run_id: str):
+    path = PAIR_VCD_REGISTRY.get(run_id)
+    if not path or not Path(path).exists():
+        return jsonify({"error": "VCD 不存在或已过期，请重新仿真"}), 404
+    return send_file(path, as_attachment=True,
+                     download_name=f"row_pair_{run_id}.vcd")
+
+
+@app.route("/api/pair/synth")
+def api_pair_synth():
+    depth_path = ROOT / "artifacts" / "pair_synth_depth.json"
+    report_path = ROOT / "artifacts" / "pair_synth_report.txt"
     data = {}
     if depth_path.exists():
         data["depth"] = json.loads(depth_path.read_text(encoding="utf-8"))

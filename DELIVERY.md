@@ -291,3 +291,99 @@ docker compose up --build
 bash scripts/run_all.sh
 cat artifacts/synth_report.txt artifacts/wave_crosscheck.txt artifacts/verification_summary.json
 ```
+
+---
+
+# 6. 增量交付：双波段配对模块 `rtl/row_pair.v`（本次需求）
+
+在不改动原测光模块 `rtl/metering.v`（端口、固定 e+6 回报时序、6 场景、首页
+`/` 网页全部保留且仍全绿）的前提下，新增双波段同位置灰度配对能力与配套
+仿真/网页/Docker 接入。
+
+## 6.1 需求条款 → 实现/核对对照
+
+| 需求 | 实现 | 证据 |
+|---|---|---|
+| 可综合 Verilog 配对模块，保留原测光端口与回报时序 | 新增 `rtl/row_pair.v`（Verilog-2001，单时钟同步复位）；`rtl/metering.v` 一字未改，`sim/run_check.py` 6 场景仍 ALL_PASS，`/` 网页 API 回归通过 | `artifacts/verification_summary.json`、`artifacts/synth_report.txt` |
+| 两路共像素时钟，每路每拍 8 位，每行 256，行首带编码器行号 | 端口 `a_sof/a_row[15:0]/a_pixel`、`b_sof/b_row/b_pixel`；TB 用 51bit 打包字逐拍驱动 | `sim/tb_pair.v`、`sim/pair_vectors.py` |
+| 同行至少一路到；两路都到时行首差 ≤8 | 调度器 `plan_placements` 强制 `skew∈[0,8]`；RTL pending 窗口 9 拍；核对器逐条校验 | `run_pair_sim.validate_scenario_protocol` 全部 OK |
+| 相邻两行最早行首 ≥256 拍 | 调度下界 `cursor=earliest+256+gap`，并额外强制每路自身行首间隔 ≥256；核对器渲染向量复算 | pair_scan/tight/random 等输出“行首间隔 ≥256”项全 OK（跨复位边界单独豁免并注明） |
+| 较晚行首后第 2 拍起输出带行号像素对，每拍一对共 256 | `launch` 装 `start_cnt=2`，`L+2` kick 输出 col0，引擎连续 256 拍；固定时序 `pair_start=L+2` | 每个完整组“首对=@L+2”“256 对像素按列精确一致”核对 OK |
+| 缺一路不出对；先到行首后第 9 拍报行号+缺失通道；下一行照常 | pending 超时在 `E+9` 发单拍 `alarm_valid`，`alarm_miss` one-hot（1=A缺/2=B缺），当拍清 FIFO 并丢弃余像素；后续行正常 | pair_scan 行3 @543 miss=2；missing_chain 3 告警交替；mid_reset 行3 @370 |
+| 像素暂存合计 ≤20 字节；输入不停顿；无锁存器 | 两路各 10×8bit 对齐 FIFO（=20B，静态解析参数核对）；无反压；Yosys 锁存器 0、check 0 problems | `artifacts/pair_synth_report.txt`、`pair_synth_depth.json` |
+| 同步复位作废未发对与告警，等新行首 | 复位分支清全部状态/存储；复位拍输出恒 0；mid_reset 在配对中复位（74 对后截断）、reset_at_alarm 吞掉 @289 告警 | pair_mid_reset、pair_reset_at_alarm PASS；jsdom/API 实测 |
+| 网页仿真含 8 拍错位+缺行恢复的连续扫描，可选中途复位，逐拍查看两路输入/像素对/告警 | 新页面 `/pair`（`pair.html`+`pair.js`，原生 JS）：两张样例卡 pair_scan / pair_mid_reset；33 列逐拍表、7 泳道 SVG、预设窗口、点击定位、VCD 下载；后端 `/api/pair/*` 实时调 Icarus | jsdom 冒烟 0 JS 错误（42 核对项/1343 行/301 rect）；Flask API 实测 |
+| Docker Compose 启动网页 | 原 `web` 服务即同一 Flask 应用，新增 `/pair` 路由与静态资源；Dockerfile 构建期追加配对 6 场景+fuzz+pair 综合；compose `synth` 服务同时综合两模块 | `Dockerfile`、`docker-compose.yml`、`scripts/run_all.sh` |
+
+## 6.2 微架构要点
+
+- 两个深度 10 的字节 FIFO（`fifo_a/fifo_b`，合计 20 字节）做队列对齐：
+  早到通道最大驻留 = 错位 8 + 输出延迟 2 = 10；严格 FIFO 顺序保证按列配对。
+- pending 行跟踪器（`pend_v/pend_row/pend_ch/pend_age`）识别“同拍双 sof”
+  与“8 拍内晚到匹配”，9 拍超时判缺路并产生告警；告警优先级高于配对。
+- 启动倒计时 + 输出引擎：`L` 拍 launch 锁存行号、装倒计时；`L+2` kick
+  输出第 0 对；独立 `run_row` 流上下文保证零间隙、错位角色互换导致下一行
+  launch 落在本流末尾 1~2 拍内时，末对行号不被改写（tight/fuzz 覆盖）。
+- 复位为最高优先级同步复位，清空 FIFO 阵列与全部控制/输出寄存器。
+
+## 6.3 实测结果（本机真实执行）
+
+- 工具链：因沙箱无 root/无 docker 守护，从 Debian bookworm 池解包
+  `iverilog_11.0-1.1+b1`、`yosys_0.23-6`、`berkeley-abc_...-4` 到
+  `/home/node/eda-local/usr`（与 Dockerfile apt 版本同源；`run_pair_sim._tool`
+  本就内置该前缀兜底）。Flask 3.1.3 经用户态 pip 安装后真实起服务。
+- 配对 6 场景 `python3 sim/run_pair_check.py`：**PAIR_ALL_PASS=True**；
+  RTL trace 与 `PairReference` 逐拍镜像在 33 列 × 全拍数完全一致，
+  核对项全部 OK（42 项/样例量级）。关键事件：
+  - pair_scan（1343 拍）：配对行 1@16..271、2@274..529、4@806..1061、
+    5@1065..1320（各 256 对）；告警 行3 @543 miss=2（B 缺）。
+  - pair_mid_reset（907 拍）：行1 残组 @16..89 共 74 对后被 @90..94
+    复位截断；行2 @103..358、行4 @633..888 完整；告警 行3 @370 miss=2。
+  - pair_reset_at_alarm：@289 单拍复位恰覆盖预定告警，告警 0 条，
+    复位后行3 @299..554 正常 256 对。
+- 随机差分 `python3 sim/pair_fuzz.py 40`：**fails=0/40**（固定种子，
+  含随机双/单通道、0..8 错位、角色互换、零间隙、随机中途复位）。
+- Yosys pair 综合：LUT 434（1/2/3/4 输入分别 7/82/97/248），FF 429，
+  锁存器 0，check `{row_pair: 0}`，最长组合路径 5 LUT 级（≤24），
+  像素暂存 20/20 字节，总体 PASS（`artifacts/pair_synth_depth.json`）。
+- 全量 `bash scripts/run_all.sh` 五阶段退出码 0：测光 ALL_PASS、
+  配对 PAIR_ALL_PASS、波形对照 ALL_PASS、两个综合总体 PASS。
+- 网页：Flask 实际启动后 `/`、`/pair` 均 HTTP 200；`/api/pair/samples`、
+  `/api/pair/synth`、POST `/api/pair/simulate/pair_scan|pair_mid_reset`
+  （check.pass=true）、`/api/pair/vcd/<id>`（VCD 161KB）全部实测通过；
+  jsdom 加载真实 pair.html/pair.js 跑完整交互，**0 JS 错误**。
+
+## 6.4 本次新增/修改文件
+
+```
+新增 rtl/row_pair.v                 配对核心（20 字节 FIFO、配对流、缺行告警）
+新增 sim/pair_vectors.py            场景/调度器/打包 + PairReference 逐拍黄金镜像
+新增 sim/tb_pair.v                  配对逐拍测试台（33 列 pair_trace.csv + wave.vcd）
+新增 sim/run_pair_sim.py            编译/运行/33 列核对/事件提取（Flask 与 CLI 共用）
+新增 sim/run_pair_check.py          配对 6 场景批量自检 + pair_verification_summary.json
+新增 sim/pair_fuzz.py               40 条随机合法时间线差分 fuzz
+新增 scripts/synth_pair.ys          row_pair 的 Yosys LUT4 脚本
+新增 scripts/pair_synth_check.py    配对综合/锁存/深度 + 静态 20 字节暂存核对
+新增 webapp/templates/pair.html    /pair 页面
+新增 webapp/static/pair.js          配对逐拍表/SVG 波形/事件表/综合面板逻辑
+修改 webapp/app.py                  新增 /pair 与 /api/pair/* 路由、health 扩展
+修改 webapp/static/style.css        导航、事件网格、A/B/配对/告警泳道与行样式
+修改 webapp/templates/index.html    顶部加入 /pair 导航
+修改 Dockerfile                     构建期追加配对 6 场景 + fuzz + pair 综合
+修改 docker-compose.yml             web 注释/导航说明；synth 服务同时综合两模块
+修改 scripts/run_all.sh             扩为 5 阶段（含配对核对与 fuzz）
+修改 README.md                      新增配对章节、命令、目录与实测数据
+新增 artifacts/pair_*、artifacts/runs/pair_*   配对实测证据
+```
+
+## 6.5 仍存在的环境性限制（与第 4 节一致，如实说明）
+
+1. 本沙箱仍无 docker 二进制/守护与 root，`docker compose up --build`
+   未在本机执行；但 Dockerfile 中新增的每条命令均已用同源工具链在本机
+   真实跑通，compose YAML 与 Flask 路由已验证，需在有 Docker 的环境做
+   一次最终 `docker compose up --build` 冒烟。
+2. 前端用 jsdom 做了 DOM/交互级冒烟（0 错误），未做真实浏览器像素截图；
+   SVG 几何计数与数据绑定已按拍核对，外观建议在浏览器人工确认。
+3. 配对端口名/打包格式为本任务自定义（题目未给固定 TB）；若评测自带
+   固定 testbench，`row_pair` 的时序/协议可直接复用，仅需端口适配。
+

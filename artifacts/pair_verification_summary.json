@@ -1,0 +1,319 @@
+{
+  "scenarios": [
+    {
+      "name": "pair_scan",
+      "title": "双波段连续扫描（8 拍错位 + 缺行恢复）",
+      "pass": true,
+      "cycles": 1343,
+      "groups": [
+        {
+          "row": 1,
+          "start_cycle": 16,
+          "end_cycle": 271,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 2,
+          "start_cycle": 274,
+          "end_cycle": 529,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 4,
+          "start_cycle": 806,
+          "end_cycle": 1061,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 5,
+          "start_cycle": 1065,
+          "end_cycle": 1320,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        }
+      ],
+      "alarms": [
+        {
+          "cycle": 543,
+          "row": 3,
+          "miss": 2
+        }
+      ],
+      "failed_items": []
+    },
+    {
+      "name": "pair_mid_reset",
+      "title": "中途复位（配对输出中复位）+ 缺行恢复",
+      "pass": true,
+      "cycles": 907,
+      "groups": [
+        {
+          "row": 1,
+          "start_cycle": 16,
+          "end_cycle": 89,
+          "count": 74,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 2,
+          "start_cycle": 103,
+          "end_cycle": 358,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 4,
+          "start_cycle": 633,
+          "end_cycle": 888,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        }
+      ],
+      "alarms": [
+        {
+          "cycle": 370,
+          "row": 3,
+          "miss": 2
+        }
+      ],
+      "failed_items": []
+    },
+    {
+      "name": "pair_tight",
+      "title": "自检：8 行零间隙随机错位",
+      "pass": true,
+      "cycles": 2111,
+      "groups": [
+        {
+          "row": 1,
+          "start_cycle": 9,
+          "end_cycle": 264,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 2,
+          "start_cycle": 265,
+          "end_cycle": 520,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 3,
+          "start_cycle": 524,
+          "end_cycle": 779,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 4,
+          "start_cycle": 784,
+          "end_cycle": 1039,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 5,
+          "start_cycle": 1048,
+          "end_cycle": 1303,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 6,
+          "start_cycle": 1304,
+          "end_cycle": 1559,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 7,
+          "start_cycle": 1565,
+          "end_cycle": 1820,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 8,
+          "start_cycle": 1827,
+          "end_cycle": 2082,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        }
+      ],
+      "alarms": [],
+      "failed_items": []
+    },
+    {
+      "name": "pair_missing_chain",
+      "title": "自检：缺路交替与连续恢复",
+      "pass": true,
+      "cycles": 1591,
+      "groups": [
+        {
+          "row": 1,
+          "start_cycle": 15,
+          "end_cycle": 270,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 4,
+          "start_cycle": 795,
+          "end_cycle": 1050,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 6,
+          "start_cycle": 1313,
+          "end_cycle": 1568,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        }
+      ],
+      "alarms": [
+        {
+          "cycle": 274,
+          "row": 2,
+          "miss": 2
+        },
+        {
+          "cycle": 534,
+          "row": 3,
+          "miss": 1
+        },
+        {
+          "cycle": 1058,
+          "row": 5,
+          "miss": 2
+        }
+      ],
+      "failed_items": []
+    },
+    {
+      "name": "pair_reset_at_alarm",
+      "title": "自检：复位覆盖缺行告警拍",
+      "pass": true,
+      "cycles": 571,
+      "groups": [
+        {
+          "row": 1,
+          "start_cycle": 16,
+          "end_cycle": 271,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 3,
+          "start_cycle": 299,
+          "end_cycle": 554,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        }
+      ],
+      "alarms": [],
+      "failed_items": []
+    },
+    {
+      "name": "pair_random",
+      "title": "自检：确定性随机长扫描",
+      "pass": true,
+      "cycles": 2627,
+      "groups": [
+        {
+          "row": 2,
+          "start_cycle": 269,
+          "end_cycle": 524,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 3,
+          "start_cycle": 526,
+          "end_cycle": 781,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 6,
+          "start_cycle": 1305,
+          "end_cycle": 1560,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 7,
+          "start_cycle": 1567,
+          "end_cycle": 1822,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        },
+        {
+          "row": 8,
+          "start_cycle": 1830,
+          "end_cycle": 2085,
+          "count": 256,
+          "cols_ok": true,
+          "col_errors": []
+        }
+      ],
+      "alarms": [
+        {
+          "cycle": 14,
+          "row": 1,
+          "miss": 2
+        },
+        {
+          "cycle": 790,
+          "row": 4,
+          "miss": 1
+        },
+        {
+          "cycle": 1050,
+          "row": 5,
+          "miss": 1
+        },
+        {
+          "cycle": 2093,
+          "row": 9,
+          "miss": 1
+        },
+        {
+          "cycle": 2350,
+          "row": 10,
+          "miss": 1
+        }
+      ],
+      "failed_items": []
+    }
+  ],
+  "all_pass": true
+}

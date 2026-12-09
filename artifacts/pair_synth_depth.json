@@ -1,0 +1,60 @@
+{
+  "tool": "Yosys 0.23 (Debian bookworm) + ABC; flow: read_verilog; synth -top row_pair; abc -lut 4",
+  "constraints": {
+    "max_lut_levels": 24,
+    "max_lut_width": 4,
+    "max_pixel_storage_bytes": 20
+  },
+  "storage": {
+    "arrays": [
+      {
+        "name": "fifo_a",
+        "depth": 10,
+        "width_bits": 8,
+        "bytes": 10
+      },
+      {
+        "name": "fifo_b",
+        "depth": 10,
+        "width_bits": 8,
+        "bytes": 10
+      }
+    ],
+    "constants": {
+      "SKEW_MAX": 8,
+      "OUT_DELAY": 2,
+      "FIFO_DEPTH": 10
+    },
+    "total_pixel_bytes": 20,
+    "limit_bytes": 20,
+    "pass": true
+  },
+  "counts": {
+    "lut4_or_smaller_cells": 434,
+    "lut_width_distribution": {
+      "1": 7,
+      "2": 82,
+      "3": 97,
+      "4": 248
+    },
+    "ff_cells": 429,
+    "latch_cells": 0,
+    "latch_cell_details": [],
+    "non_lut_combo_cells": {},
+    "yosys_check_problems": {
+      "row_pair": 0
+    }
+  },
+  "depth": {
+    "max_comb_lut_levels": 5,
+    "limit": 24,
+    "pass": true
+  },
+  "verdict": {
+    "no_latches": true,
+    "all_lut_width_le_4": true,
+    "max_depth_le_24": true,
+    "storage_le_20_bytes": true,
+    "all_pass": true
+  }
+}

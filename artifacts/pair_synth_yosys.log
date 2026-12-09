@@ -1,0 +1,1299 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.23 (git sha1 7ce5011c24b)
+
+
+-- Executing script file `/workspace/scripts/synth_pair.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/row_pair.v
+Parsing Verilog input from `rtl/row_pair.v' to AST representation.
+Generating RTLIL representation for module `\row_pair'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \row_pair
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \row_pair
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 8 switch rules as full_case in process $proc$rtl/row_pair.v:243$148 in module row_pair.
+Marked 9 switch rules as full_case in process $proc$rtl/row_pair.v:163$59 in module row_pair.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 27 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~26 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+     1/17: $0\alarm_valid[0:0]
+     2/17: $0\pair_valid[0:0]
+     3/17: $0\eng_col[8:0]
+     4/17: $0\eng_v[0:0]
+     5/17: $0\run_row[15:0]
+     6/17: $0\eng_row[15:0]
+     7/17: $0\start_cnt[1:0]
+     8/17: $0\pend_age[3:0]
+     9/17: $0\pend_ch[0:0]
+    10/17: $0\pend_row[15:0]
+    11/17: $0\pend_v[0:0]
+    12/17: $0\alarm_miss[1:0]
+    13/17: $0\alarm_row[15:0]
+    14/17: $0\pair_b[7:0]
+    15/17: $0\pair_a[7:0]
+    16/17: $0\pair_col[8:0]
+    17/17: $0\pair_row[15:0]
+Creating decoders for process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+     1/49: $3$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$142
+     2/49: $3$memwr$\fifo_b$rtl/row_pair.v:218$23_DATA[7:0]$141
+     3/49: $3$memwr$\fifo_b$rtl/row_pair.v:218$23_ADDR[3:0]$140
+     4/49: $2$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$132
+     5/49: $2$memwr$\fifo_b$rtl/row_pair.v:218$23_DATA[7:0]$131
+     6/49: $2$memwr$\fifo_b$rtl/row_pair.v:218$23_ADDR[3:0]$130
+     7/49: $3$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$124
+     8/49: $3$memwr$\fifo_a$rtl/row_pair.v:187$22_DATA[7:0]$123
+     9/49: $3$memwr$\fifo_a$rtl/row_pair.v:187$22_ADDR[3:0]$122
+    10/49: $2$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$114
+    11/49: $2$memwr$\fifo_a$rtl/row_pair.v:187$22_DATA[7:0]$113
+    12/49: $2$memwr$\fifo_a$rtl/row_pair.v:187$22_ADDR[3:0]$112
+    13/49: $1\i[31:0]
+    14/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$105
+    15/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$104
+    16/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$103
+    17/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$102
+    18/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$101
+    19/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$100
+    20/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$99
+    21/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$98
+    22/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$97
+    23/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$96
+    24/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$95
+    25/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$94
+    26/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$93
+    27/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$92
+    28/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$91
+    29/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$90
+    30/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$89
+    31/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$88
+    32/49: $1$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$87
+    33/49: $1$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$86
+    34/49: $1$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$111
+    35/49: $1$memwr$\fifo_b$rtl/row_pair.v:218$23_DATA[7:0]$110
+    36/49: $1$memwr$\fifo_b$rtl/row_pair.v:218$23_ADDR[3:0]$109
+    37/49: $1$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$108
+    38/49: $1$memwr$\fifo_a$rtl/row_pair.v:187$22_DATA[7:0]$107
+    39/49: $1$memwr$\fifo_a$rtl/row_pair.v:187$22_ADDR[3:0]$106
+    40/49: $0\skip_b[0:0]
+    41/49: $0\cnt_b[8:0]
+    42/49: $0\rx_b[0:0]
+    43/49: $0\skip_a[0:0]
+    44/49: $0\cnt_a[8:0]
+    45/49: $0\rx_a[0:0]
+    46/49: $0\rd_b[3:0]
+    47/49: $0\wr_b[3:0]
+    48/49: $0\rd_a[3:0]
+    49/49: $0\wr_a[3:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\row_pair.\pair_valid' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$587' with positive edge clock.
+Creating register for signal `\row_pair.\pair_row' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$588' with positive edge clock.
+Creating register for signal `\row_pair.\pair_col' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$589' with positive edge clock.
+Creating register for signal `\row_pair.\pair_a' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$590' with positive edge clock.
+Creating register for signal `\row_pair.\pair_b' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$591' with positive edge clock.
+Creating register for signal `\row_pair.\alarm_valid' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$592' with positive edge clock.
+Creating register for signal `\row_pair.\alarm_row' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$593' with positive edge clock.
+Creating register for signal `\row_pair.\alarm_miss' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$594' with positive edge clock.
+Creating register for signal `\row_pair.\pend_v' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$595' with positive edge clock.
+Creating register for signal `\row_pair.\pend_row' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$596' with positive edge clock.
+Creating register for signal `\row_pair.\pend_ch' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$597' with positive edge clock.
+Creating register for signal `\row_pair.\pend_age' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$598' with positive edge clock.
+Creating register for signal `\row_pair.\start_cnt' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$599' with positive edge clock.
+Creating register for signal `\row_pair.\eng_row' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$600' with positive edge clock.
+Creating register for signal `\row_pair.\run_row' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$601' with positive edge clock.
+Creating register for signal `\row_pair.\eng_v' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$602' with positive edge clock.
+Creating register for signal `\row_pair.\eng_col' using process `\row_pair.$proc$rtl/row_pair.v:243$148'.
+  created $dff cell `$procdff$603' with positive edge clock.
+Creating register for signal `\row_pair.\wr_a' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$604' with positive edge clock.
+Creating register for signal `\row_pair.\rd_a' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$605' with positive edge clock.
+Creating register for signal `\row_pair.\wr_b' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$606' with positive edge clock.
+Creating register for signal `\row_pair.\rd_b' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$607' with positive edge clock.
+Creating register for signal `\row_pair.\rx_a' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$608' with positive edge clock.
+Creating register for signal `\row_pair.\cnt_a' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$609' with positive edge clock.
+Creating register for signal `\row_pair.\skip_a' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$610' with positive edge clock.
+Creating register for signal `\row_pair.\rx_b' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$611' with positive edge clock.
+Creating register for signal `\row_pair.\cnt_b' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$612' with positive edge clock.
+Creating register for signal `\row_pair.\skip_b' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$613' with positive edge clock.
+Creating register for signal `\row_pair.\i' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$614' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$2_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$615' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$3_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$616' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$4_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$617' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$5_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$618' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$6_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$619' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$7_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$620' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$8_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$621' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$9_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$622' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$10_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$623' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$11_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$624' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$12_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$625' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$13_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$626' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$14_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$627' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$15_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$628' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$16_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$629' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$17_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$630' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$18_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$631' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$19_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$632' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:166$20_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$633' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:167$21_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$634' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:187$22_ADDR' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$635' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:187$22_DATA' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$636' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_a$rtl/row_pair.v:187$22_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$637' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:218$23_ADDR' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$638' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:218$23_DATA' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$639' with positive edge clock.
+Creating register for signal `\row_pair.$memwr$\fifo_b$rtl/row_pair.v:218$23_EN' using process `\row_pair.$proc$rtl/row_pair.v:163$59'.
+  created $dff cell `$procdff$640' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 11 empty switches in `\row_pair.$proc$rtl/row_pair.v:243$148'.
+Removing empty process `row_pair.$proc$rtl/row_pair.v:243$148'.
+Found and cleaned up 15 empty switches in `\row_pair.$proc$rtl/row_pair.v:163$59'.
+Removing empty process `row_pair.$proc$rtl/row_pair.v:163$59'.
+Cleaned up 26 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~7 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 29 unused cells and 284 unused wires.
+<suppressed ~31 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module row_pair...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$188: \eng_v -> 1'0
+      Replacing known input bits on port A of cell $procmux$186: \eng_v -> 1'1
+      Replacing known input bits on port A of cell $procmux$515: \rx_b -> 1'0
+      Replacing known input bits on port A of cell $procmux$513: \rx_b -> 1'1
+      Replacing known input bits on port A of cell $procmux$545: \rx_a -> 1'0
+      Replacing known input bits on port A of cell $procmux$543: \rx_a -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$326.
+    dead port 1/2 on $mux $procmux$329.
+    dead port 1/2 on $mux $procmux$335.
+    dead port 1/2 on $mux $procmux$338.
+    dead port 1/2 on $mux $procmux$344.
+    dead port 1/2 on $mux $procmux$347.
+    dead port 1/2 on $mux $procmux$353.
+    dead port 1/2 on $mux $procmux$359.
+    dead port 1/2 on $mux $procmux$365.
+    dead port 1/2 on $mux $procmux$371.
+    dead port 1/2 on $mux $procmux$374.
+    dead port 1/2 on $mux $procmux$380.
+    dead port 1/2 on $mux $procmux$383.
+    dead port 1/2 on $mux $procmux$389.
+    dead port 1/2 on $mux $procmux$392.
+    dead port 1/2 on $mux $procmux$398.
+    dead port 1/2 on $mux $procmux$404.
+    dead port 1/2 on $mux $procmux$410.
+Removed 18 multiplexer ports.
+<suppressed ~53 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+    Consolidated identical input bits for $mux cell $procmux$323:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$323_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$323_Y [0]
+      New connections: $procmux$323_Y [7:1] = { $procmux$323_Y [0] $procmux$323_Y [0] $procmux$323_Y [0] $procmux$323_Y [0] $procmux$323_Y [0] $procmux$323_Y [0] $procmux$323_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$368:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$368_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$368_Y [0]
+      New connections: $procmux$368_Y [7:1] = { $procmux$368_Y [0] $procmux$368_Y [0] $procmux$368_Y [0] $procmux$368_Y [0] $procmux$368_Y [0] $procmux$368_Y [0] $procmux$368_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$416:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$21_EN[7:0]$79 [0] }
+    Consolidated identical input bits for $mux cell $procmux$419:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$20_EN[7:0]$78 [0] }
+    Consolidated identical input bits for $mux cell $procmux$422:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$19_EN[7:0]$77 [0] }
+    Consolidated identical input bits for $mux cell $procmux$425:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$18_EN[7:0]$76 [0] }
+    Consolidated identical input bits for $mux cell $procmux$428:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$17_EN[7:0]$75 [0] }
+    Consolidated identical input bits for $mux cell $procmux$431:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$16_EN[7:0]$74 [0] }
+    Consolidated identical input bits for $mux cell $procmux$434:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$15_EN[7:0]$73 [0] }
+    Consolidated identical input bits for $mux cell $procmux$437:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$14_EN[7:0]$72 [0] }
+    Consolidated identical input bits for $mux cell $procmux$440:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$13_EN[7:0]$71 [0] }
+    Consolidated identical input bits for $mux cell $procmux$443:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$12_EN[7:0]$70 [0] }
+    Consolidated identical input bits for $mux cell $procmux$446:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$11_EN[7:0]$69 [0] }
+    Consolidated identical input bits for $mux cell $procmux$449:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$10_EN[7:0]$68 [0] }
+    Consolidated identical input bits for $mux cell $procmux$452:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$9_EN[7:0]$67 [0] }
+    Consolidated identical input bits for $mux cell $procmux$455:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$8_EN[7:0]$66 [0] }
+    Consolidated identical input bits for $mux cell $procmux$458:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$7_EN[7:0]$65 [0] }
+    Consolidated identical input bits for $mux cell $procmux$461:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$6_EN[7:0]$64 [0] }
+    Consolidated identical input bits for $mux cell $procmux$464:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$5_EN[7:0]$63 [0] }
+    Consolidated identical input bits for $mux cell $procmux$467:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$4_EN[7:0]$62 [0] }
+    Consolidated identical input bits for $mux cell $procmux$470:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0] $0$memwr$\fifo_b$rtl/row_pair.v:167$3_EN[7:0]$61 [0] }
+    Consolidated identical input bits for $mux cell $procmux$473:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0] $0$memwr$\fifo_a$rtl/row_pair.v:166$2_EN[7:0]$60 [0] }
+  Optimizing cells in module \row_pair.
+    Consolidated identical input bits for $mux cell $procmux$350:
+      Old ports: A=$3$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$142, B=8'00000000, Y=$procmux$350_Y
+      New ports: A=$procmux$323_Y [0], B=1'0, Y=$procmux$350_Y [0]
+      New connections: $procmux$350_Y [7:1] = { $procmux$350_Y [0] $procmux$350_Y [0] $procmux$350_Y [0] $procmux$350_Y [0] $procmux$350_Y [0] $procmux$350_Y [0] $procmux$350_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$395:
+      Old ports: A=$3$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$124, B=8'00000000, Y=$procmux$395_Y
+      New ports: A=$procmux$368_Y [0], B=1'0, Y=$procmux$395_Y [0]
+      New connections: $procmux$395_Y [7:1] = { $procmux$395_Y [0] $procmux$395_Y [0] $procmux$395_Y [0] $procmux$395_Y [0] $procmux$395_Y [0] $procmux$395_Y [0] $procmux$395_Y [0] }
+  Optimizing cells in module \row_pair.
+    Consolidated identical input bits for $mux cell $procmux$476:
+      Old ports: A=$2$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$132, B=8'00000000, Y=$0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85
+      New ports: A=$procmux$350_Y [0], B=1'0, Y=$0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0]
+      New connections: $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [7:1] = { $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0] $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0] $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0] $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0] $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0] $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0] $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [0] }
+    Consolidated identical input bits for $mux cell $procmux$485:
+      Old ports: A=$2$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$114, B=8'00000000, Y=$0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82
+      New ports: A=$procmux$395_Y [0], B=1'0, Y=$0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0]
+      New connections: $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [7:1] = { $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0] $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0] $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0] $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0] $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0] $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0] $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [0] }
+  Optimizing cells in module \row_pair.
+Performed a total of 26 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 0 unused cells and 41 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.6.16. Finished OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking row_pair.alarm_miss as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$613 ($dff) from module row_pair (D = $procmux$493_Y, Q = \skip_b, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$663 ($sdff) from module row_pair (D = 1'1, Q = \skip_b).
+Adding SRST signal on $procdff$612 ($dff) from module row_pair (D = $procmux$507_Y [0], Q = \cnt_b [0], rval = 1'0).
+Adding SRST signal on $procdff$612 ($dff) from module row_pair (D = $procmux$504_Y [8:1], Q = \cnt_b [8:1], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$668 ($sdff) from module row_pair (D = $procmux$502_Y [8:1], Q = \cnt_b [8:1]).
+Adding EN signal on $auto$ff.cc:266:slice$667 ($sdff) from module row_pair (D = $procmux$507_Y [0], Q = \cnt_b [0]).
+Adding SRST signal on $procdff$611 ($dff) from module row_pair (D = $procmux$518_Y, Q = \rx_b, rval = 1'0).
+Adding SRST signal on $procdff$610 ($dff) from module row_pair (D = $procmux$523_Y, Q = \skip_a, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$676 ($sdff) from module row_pair (D = 1'1, Q = \skip_a).
+Adding SRST signal on $procdff$609 ($dff) from module row_pair (D = $procmux$537_Y [0], Q = \cnt_a [0], rval = 1'0).
+Adding SRST signal on $procdff$609 ($dff) from module row_pair (D = $procmux$534_Y [8:1], Q = \cnt_a [8:1], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$681 ($sdff) from module row_pair (D = $procmux$532_Y [8:1], Q = \cnt_a [8:1]).
+Adding EN signal on $auto$ff.cc:266:slice$680 ($sdff) from module row_pair (D = $procmux$537_Y [0], Q = \cnt_a [0]).
+Adding SRST signal on $procdff$608 ($dff) from module row_pair (D = $procmux$548_Y, Q = \rx_a, rval = 1'0).
+Adding SRST signal on $procdff$607 ($dff) from module row_pair (D = $procmux$553_Y, Q = \rd_b, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$689 ($sdff) from module row_pair (D = $ternary$rtl/row_pair.v:216$135_Y, Q = \rd_b).
+Adding SRST signal on $procdff$606 ($dff) from module row_pair (D = $procmux$562_Y, Q = \wr_b, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$693 ($sdff) from module row_pair (D = $ternary$rtl/row_pair.v:219$145_Y, Q = \wr_b).
+Adding SRST signal on $procdff$605 ($dff) from module row_pair (D = $procmux$570_Y, Q = \rd_a, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$697 ($sdff) from module row_pair (D = $ternary$rtl/row_pair.v:184$117_Y, Q = \rd_a).
+Adding SRST signal on $procdff$604 ($dff) from module row_pair (D = $procmux$579_Y, Q = \wr_a, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$701 ($sdff) from module row_pair (D = $ternary$rtl/row_pair.v:188$127_Y, Q = \wr_a).
+Adding SRST signal on $procdff$603 ($dff) from module row_pair (D = $procmux$180_Y [0], Q = \eng_col [0], rval = 1'0).
+Adding SRST signal on $procdff$603 ($dff) from module row_pair (D = $procmux$177_Y [8:1], Q = \eng_col [8:1], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$706 ($sdff) from module row_pair (D = $procmux$175_Y [8:1], Q = \eng_col [8:1]).
+Adding EN signal on $auto$ff.cc:266:slice$705 ($sdff) from module row_pair (D = $procmux$180_Y [0], Q = \eng_col [0]).
+Adding SRST signal on $procdff$602 ($dff) from module row_pair (D = $procmux$191_Y, Q = \eng_v, rval = 1'0).
+Adding SRST signal on $procdff$601 ($dff) from module row_pair (D = $procmux$197_Y, Q = \run_row, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$714 ($sdff) from module row_pair (D = \eng_row, Q = \run_row).
+Adding SRST signal on $procdff$600 ($dff) from module row_pair (D = $procmux$203_Y, Q = \eng_row, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$716 ($sdff) from module row_pair (D = \launch_row, Q = \eng_row).
+Adding SRST signal on $procdff$599 ($dff) from module row_pair (D = $procmux$211_Y [1], Q = \start_cnt [1], rval = 1'0).
+Adding SRST signal on $procdff$599 ($dff) from module row_pair (D = $procmux$208_Y [0], Q = \start_cnt [0], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$719 ($sdff) from module row_pair (D = $sub$rtl/row_pair.v:307$153_Y [0], Q = \start_cnt [0]).
+Adding EN signal on $auto$ff.cc:266:slice$718 ($sdff) from module row_pair (D = $procmux$211_Y [1], Q = \start_cnt [1]).
+Adding SRST signal on $procdff$598 ($dff) from module row_pair (D = $procmux$228_Y, Q = \pend_age, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$726 ($sdff) from module row_pair (D = $procmux$222_Y, Q = \pend_age).
+Adding SRST signal on $procdff$597 ($dff) from module row_pair (D = $procmux$243_Y, Q = \pend_ch, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$736 ($sdff) from module row_pair (D = $procmux$237_Y, Q = \pend_ch).
+Adding SRST signal on $procdff$596 ($dff) from module row_pair (D = $procmux$258_Y, Q = \pend_row, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$746 ($sdff) from module row_pair (D = $procmux$252_Y, Q = \pend_row).
+Adding SRST signal on $procdff$595 ($dff) from module row_pair (D = $procmux$267_Y, Q = \pend_v, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$756 ($sdff) from module row_pair (D = $procmux$267_Y, Q = \pend_v).
+Adding SRST signal on $procdff$594 ($dff) from module row_pair (D = $procmux$279_Y, Q = \alarm_miss, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$762 ($sdff) from module row_pair (D = $ternary$rtl/row_pair.v:278$150_Y, Q = \alarm_miss).
+Adding SRST signal on $procdff$593 ($dff) from module row_pair (D = $procmux$285_Y, Q = \alarm_row, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$764 ($sdff) from module row_pair (D = \pend_row, Q = \alarm_row).
+Adding SRST signal on $procdff$592 ($dff) from module row_pair (D = $procmux$161_Y, Q = \alarm_valid, rval = 1'0).
+Adding SRST signal on $procdff$591 ($dff) from module row_pair (D = $procmux$293_Y, Q = \pair_b, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$767 ($sdff) from module row_pair (D = $procmux$293_Y, Q = \pair_b).
+Adding SRST signal on $procdff$590 ($dff) from module row_pair (D = $procmux$301_Y, Q = \pair_a, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$771 ($sdff) from module row_pair (D = $procmux$301_Y, Q = \pair_a).
+Adding SRST signal on $procdff$589 ($dff) from module row_pair (D = $procmux$306_Y, Q = \pair_col, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:266:slice$775 ($sdff) from module row_pair (D = \eng_col, Q = \pair_col).
+Adding SRST signal on $procdff$588 ($dff) from module row_pair (D = $procmux$317_Y, Q = \pair_row, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$779 ($sdff) from module row_pair (D = $procmux$317_Y, Q = \pair_row).
+Adding SRST signal on $procdff$587 ($dff) from module row_pair (D = $procmux$169_Y, Q = \pair_valid, rval = 1'0).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 53 unused cells and 53 unused wires.
+<suppressed ~54 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~11 debug messages>
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+2.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.8.23. Finished OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$641 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$642 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$643 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$644 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$645 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$646 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$647 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$648 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$649 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$650 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$651 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$652 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$653 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$654 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$655 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$656 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$657 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$658 (fifo_b).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$659 (fifo_a).
+Removed top 28 address bits (of 32) from memory init port row_pair.$auto$proc_memwr.cc:45:proc_memwr$660 (fifo_b).
+Removed top 1 bits (of 2) from port B of cell row_pair.$eq$rtl/row_pair.v:155$57 ($eq).
+Removed top 3 bits (of 4) from port B of cell row_pair.$add$rtl/row_pair.v:184$116 ($add).
+Removed top 3 bits (of 4) from port B of cell row_pair.$add$rtl/row_pair.v:188$126 ($add).
+Removed top 1 bits (of 9) from port B of cell row_pair.$eq$rtl/row_pair.v:200$128 ($eq).
+Removed top 8 bits (of 9) from port B of cell row_pair.$add$rtl/row_pair.v:204$129 ($add).
+Removed top 3 bits (of 4) from port B of cell row_pair.$add$rtl/row_pair.v:216$134 ($add).
+Removed top 3 bits (of 4) from port B of cell row_pair.$add$rtl/row_pair.v:219$144 ($add).
+Removed top 1 bits (of 9) from port B of cell row_pair.$eq$rtl/row_pair.v:230$146 ($eq).
+Removed top 8 bits (of 9) from port B of cell row_pair.$add$rtl/row_pair.v:234$147 ($add).
+Removed top 3 bits (of 4) from port B of cell row_pair.$add$rtl/row_pair.v:294$151 ($add).
+Removed top 1 bits (of 2) from port B of cell row_pair.$sub$rtl/row_pair.v:307$153 ($sub).
+Removed top 1 bits (of 9) from port B of cell row_pair.$eq$rtl/row_pair.v:330$158 ($eq).
+Removed top 8 bits (of 9) from port B of cell row_pair.$add$rtl/row_pair.v:334$159 ($add).
+Removed top 8 bits (of 9) from mux cell row_pair.$procmux$180 ($mux).
+Removed top 8 bits (of 9) from mux cell row_pair.$procmux$507 ($mux).
+Removed top 8 bits (of 9) from mux cell row_pair.$procmux$537 ($mux).
+Removed top 8 bits (of 9) from mux cell row_pair.$procmux$177 ($mux).
+Removed top 8 bits (of 9) from mux cell row_pair.$procmux$504 ($mux).
+Removed top 8 bits (of 9) from mux cell row_pair.$procmux$534 ($mux).
+Removed top 8 bits (of 9) from wire row_pair.$procmux$177_Y.
+Removed top 8 bits (of 9) from wire row_pair.$procmux$504_Y.
+Removed top 8 bits (of 9) from wire row_pair.$procmux$507_Y.
+Removed top 8 bits (of 9) from wire row_pair.$procmux$534_Y.
+Removed top 8 bits (of 9) from wire row_pair.$procmux$537_Y.
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module row_pair:
+  creating $macc model for $add$rtl/row_pair.v:184$116 ($add).
+  creating $macc model for $add$rtl/row_pair.v:188$126 ($add).
+  creating $macc model for $add$rtl/row_pair.v:204$129 ($add).
+  creating $macc model for $add$rtl/row_pair.v:216$134 ($add).
+  creating $macc model for $add$rtl/row_pair.v:219$144 ($add).
+  creating $macc model for $add$rtl/row_pair.v:234$147 ($add).
+  creating $macc model for $add$rtl/row_pair.v:294$151 ($add).
+  creating $macc model for $add$rtl/row_pair.v:334$159 ($add).
+  creating $macc model for $sub$rtl/row_pair.v:307$153 ($sub).
+  creating $alu model for $macc $sub$rtl/row_pair.v:307$153.
+  creating $alu model for $macc $add$rtl/row_pair.v:334$159.
+  creating $alu model for $macc $add$rtl/row_pair.v:294$151.
+  creating $alu model for $macc $add$rtl/row_pair.v:234$147.
+  creating $alu model for $macc $add$rtl/row_pair.v:219$144.
+  creating $alu model for $macc $add$rtl/row_pair.v:216$134.
+  creating $alu model for $macc $add$rtl/row_pair.v:204$129.
+  creating $alu model for $macc $add$rtl/row_pair.v:188$126.
+  creating $alu model for $macc $add$rtl/row_pair.v:184$116.
+  creating $alu cell for $add$rtl/row_pair.v:184$116: $auto$alumacc.cc:485:replace_alu$789
+  creating $alu cell for $add$rtl/row_pair.v:188$126: $auto$alumacc.cc:485:replace_alu$792
+  creating $alu cell for $add$rtl/row_pair.v:204$129: $auto$alumacc.cc:485:replace_alu$795
+  creating $alu cell for $add$rtl/row_pair.v:216$134: $auto$alumacc.cc:485:replace_alu$798
+  creating $alu cell for $add$rtl/row_pair.v:219$144: $auto$alumacc.cc:485:replace_alu$801
+  creating $alu cell for $add$rtl/row_pair.v:234$147: $auto$alumacc.cc:485:replace_alu$804
+  creating $alu cell for $add$rtl/row_pair.v:294$151: $auto$alumacc.cc:485:replace_alu$807
+  creating $alu cell for $add$rtl/row_pair.v:334$159: $auto$alumacc.cc:485:replace_alu$810
+  creating $alu cell for $sub$rtl/row_pair.v:307$153: $auto$alumacc.cc:485:replace_alu$813
+  created 9 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module row_pair that may be considered for resource sharing.
+  Analyzing resource sharing options for $memrd$\fifo_b$rtl/row_pair.v:321$155 ($memrd):
+    Found 2 activation_patterns using ctrl signal { \kick \eng_v }.
+    No candidates found.
+  Analyzing resource sharing options for $memrd$\fifo_a$rtl/row_pair.v:320$154 ($memrd):
+    Found 2 activation_patterns using ctrl signal { \kick \eng_v }.
+    No candidates found.
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.14.9. Finished OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 90 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing row_pair.fifo_a write port 0.
+  Analyzing row_pair.fifo_a write port 1.
+  Analyzing row_pair.fifo_a write port 2.
+  Analyzing row_pair.fifo_a write port 3.
+  Analyzing row_pair.fifo_a write port 4.
+  Analyzing row_pair.fifo_a write port 5.
+  Analyzing row_pair.fifo_a write port 6.
+  Analyzing row_pair.fifo_a write port 7.
+  Analyzing row_pair.fifo_a write port 8.
+  Analyzing row_pair.fifo_a write port 9.
+  Analyzing row_pair.fifo_a write port 10.
+  Analyzing row_pair.fifo_b write port 0.
+  Analyzing row_pair.fifo_b write port 1.
+  Analyzing row_pair.fifo_b write port 2.
+  Analyzing row_pair.fifo_b write port 3.
+  Analyzing row_pair.fifo_b write port 4.
+  Analyzing row_pair.fifo_b write port 5.
+  Analyzing row_pair.fifo_b write port 6.
+  Analyzing row_pair.fifo_b write port 7.
+  Analyzing row_pair.fifo_b write port 8.
+  Analyzing row_pair.fifo_b write port 9.
+  Analyzing row_pair.fifo_b write port 10.
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\fifo_a'[0] in module `\row_pair': no output FF found.
+Checking read port `\fifo_b'[0] in module `\row_pair': no output FF found.
+Checking read port address `\fifo_a'[0] in module `\row_pair': merged address FF to cell.
+Checking read port address `\fifo_b'[0] in module `\row_pair': merged address FF to cell.
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating write ports of memory row_pair.fifo_a by address:
+  Merging ports 0, 1 (address 4'0000).
+  Merging ports 0, 2 (address 4'0000).
+  Merging ports 0, 3 (address 4'0000).
+  Merging ports 0, 4 (address 4'0000).
+  Merging ports 0, 5 (address 4'0000).
+  Merging ports 0, 6 (address 4'0000).
+  Merging ports 0, 7 (address 4'0000).
+  Merging ports 0, 8 (address 4'0000).
+Consolidating write ports of memory row_pair.fifo_a by address:
+Consolidating write ports of memory row_pair.fifo_b by address:
+  Merging ports 0, 1 (address 4'0000).
+  Merging ports 0, 2 (address 4'0000).
+  Merging ports 0, 3 (address 4'0000).
+  Merging ports 0, 4 (address 4'0000).
+  Merging ports 0, 5 (address 4'0000).
+  Merging ports 0, 6 (address 4'0000).
+  Merging ports 0, 7 (address 4'0000).
+  Merging ports 0, 8 (address 4'0000).
+Consolidating write ports of memory row_pair.fifo_b by address:
+Consolidating write ports of memory row_pair.fifo_a using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 8: ports 1, 2.
+  Common input cone for all EN signals: 12 cells.
+  Size of unconstrained SAT problem: 84 variables, 196 clauses
+  Merging port 2 into port 1.
+Consolidating write ports of memory row_pair.fifo_b using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 8: ports 1, 2.
+  Common input cone for all EN signals: 11 cells.
+  Size of unconstrained SAT problem: 80 variables, 186 clauses
+  Merging port 2 into port 1.
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~44 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 0 unused cells and 28 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \fifo_a in module \row_pair:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of row_pair.fifo_a: $\fifo_a$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 32 write mux blocks.
+Mapping memory \fifo_b in module \row_pair:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of row_pair.fifo_b: $\fifo_b$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 32 write mux blocks.
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~64 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $auto$memory_share.cc:453:consolidate_wr_using_sat$835: $0$memwr$\fifo_a$rtl/row_pair.v:187$22_EN[7:0]$82 [7] -> 1'1
+      Replacing known input bits on port B of cell $auto$memory_share.cc:453:consolidate_wr_using_sat$843: $0$memwr$\fifo_b$rtl/row_pair.v:218$23_EN[7:0]$85 [7] -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~57 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\fifo_a$rdreg[0] ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$820, Q = $\fifo_a$rdreg[0]$q, rval = 4'0000).
+Adding SRST signal on $\fifo_b$rdreg[0] ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$825, Q = $\fifo_b$rdreg[0]$q, rval = 4'0000).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 2 unused cells and 115 unused wires.
+<suppressed ~3 debug messages>
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~2 debug messages>
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\fifo_b[9]$1133 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[9]).
+Adding EN signal on $memory\fifo_b[8]$1131 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[8][1][0]$y$1311, Q = \fifo_b[8]).
+Adding EN signal on $memory\fifo_b[7]$1129 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[7][1][0]$y$1297, Q = \fifo_b[7]).
+Adding EN signal on $memory\fifo_b[6]$1127 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[6][1][0]$y$1287, Q = \fifo_b[6]).
+Adding EN signal on $memory\fifo_b[5]$1125 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[5][1][0]$y$1277, Q = \fifo_b[5]).
+Adding EN signal on $memory\fifo_b[4]$1123 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[4][1][0]$y$1267, Q = \fifo_b[4]).
+Adding EN signal on $memory\fifo_b[3]$1121 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[3][1][0]$y$1253, Q = \fifo_b[3]).
+Adding EN signal on $memory\fifo_b[2]$1119 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[2][1][0]$y$1241, Q = \fifo_b[2]).
+Adding EN signal on $memory\fifo_b[1]$1117 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[1][1][0]$y$1227, Q = \fifo_b[1]).
+Adding EN signal on $memory\fifo_b[15]$1145 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[15]).
+Adding EN signal on $memory\fifo_b[14]$1143 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[14]).
+Adding EN signal on $memory\fifo_b[13]$1141 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[13]).
+Adding EN signal on $memory\fifo_b[12]$1139 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[12]).
+Adding EN signal on $memory\fifo_b[11]$1137 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[11]).
+Adding EN signal on $memory\fifo_b[10]$1135 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[10]).
+Adding EN signal on $memory\fifo_b[0]$1115 ($dff) from module row_pair (D = $memory\fifo_b$wrmux[0][1][0]$y$1213, Q = \fifo_b[0]).
+Adding EN signal on $memory\fifo_a[9]$862 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[9]).
+Adding EN signal on $memory\fifo_a[8]$860 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[8][1][0]$y$1042, Q = \fifo_a[8]).
+Adding EN signal on $memory\fifo_a[7]$858 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[7][1][0]$y$1028, Q = \fifo_a[7]).
+Adding EN signal on $memory\fifo_a[6]$856 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[6][1][0]$y$1018, Q = \fifo_a[6]).
+Adding EN signal on $memory\fifo_a[5]$854 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[5][1][0]$y$1008, Q = \fifo_a[5]).
+Adding EN signal on $memory\fifo_a[4]$852 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[4][1][0]$y$998, Q = \fifo_a[4]).
+Adding EN signal on $memory\fifo_a[3]$850 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[3][1][0]$y$984, Q = \fifo_a[3]).
+Adding EN signal on $memory\fifo_a[2]$848 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[2][1][0]$y$972, Q = \fifo_a[2]).
+Adding EN signal on $memory\fifo_a[1]$846 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[1][1][0]$y$958, Q = \fifo_a[1]).
+Adding EN signal on $memory\fifo_a[15]$874 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[15]).
+Adding EN signal on $memory\fifo_a[14]$872 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[14]).
+Adding EN signal on $memory\fifo_a[13]$870 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[13]).
+Adding EN signal on $memory\fifo_a[12]$868 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[12]).
+Adding EN signal on $memory\fifo_a[11]$866 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[11]).
+Adding EN signal on $memory\fifo_a[10]$864 ($dff) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[10]).
+Adding EN signal on $memory\fifo_a[0]$844 ($dff) from module row_pair (D = $memory\fifo_a$wrmux[0][1][0]$y$944, Q = \fifo_a[0]).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 14 unused cells and 14 unused wires.
+<suppressed ~15 debug messages>
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~36 debug messages>
+
+2.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+2.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.19.22. Executing OPT_SHARE pass.
+
+2.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$1399 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[4], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1402 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[3], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1390 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[7], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1396 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[5], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1387 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[8], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1393 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[6], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1451 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[0], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1442 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[1], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1439 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[2], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1436 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[3], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1433 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[4], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1430 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[5], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1427 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[6], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1424 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[7], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1421 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$833, Q = \fifo_a[8], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1417 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[0], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1408 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[1], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1405 ($dffe) from module row_pair (D = $auto$rtlil.cc:2468:Mux$841, Q = \fifo_b[2], rval = 8'00000000).
+
+2.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 18 unused cells and 36 unused wires.
+<suppressed ~19 debug messages>
+
+2.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \row_pair..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+2.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \row_pair.
+Performed a total of 0 changes.
+
+2.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.19.30. Executing OPT_SHARE pass.
+
+2.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+
+2.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+
+2.19.34. Finished OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /home/node/eda-local/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/home/node/eda-local/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdffce.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_90_alu for cells of type $alu.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~993 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~386 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+<suppressed ~147 debug messages>
+Removed a total of 49 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 37 unused cells and 403 unused wires.
+<suppressed ~38 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing ABC pass (technology mapping using ABC).
+
+2.22.1. Extracting gate netlist of module `\row_pair' to `<abc-temp-dir>/input.blif'..
+Extracted 786 gates and 1208 wires to a netlist network with 419 inputs and 214 outputs.
+
+2.22.1.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.22.1.2. Re-integrating ABC results.
+ABC RESULTS:             ORNOT cells:       19
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               MUX cells:      316
+ABC RESULTS:               NOT cells:       20
+ABC RESULTS:              NAND cells:       21
+ABC RESULTS:               AND cells:       21
+ABC RESULTS:               XOR cells:       60
+ABC RESULTS:               NOR cells:       17
+ABC RESULTS:                OR cells:      125
+ABC RESULTS:            ANDNOT cells:      124
+ABC RESULTS:        internal signals:      575
+ABC RESULTS:           input signals:      419
+ABC RESULTS:          output signals:      214
+Removing temp directory.
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module row_pair.
+<suppressed ~173 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\row_pair'.
+Removed a total of 0 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \row_pair..
+Removed 8 unused cells and 775 unused wires.
+<suppressed ~15 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \row_pair
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \row_pair
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== row_pair ===
+
+   Number of wires:                774
+   Number of wire bits:           1209
+   Number of public wires:          74
+   Number of public wire bits:     495
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1148
+     $_ANDNOT_                     124
+     $_AND_                         21
+     $_DFFE_PP_                    112
+     $_MUX_                        316
+     $_NAND_                        21
+     $_NOR_                         17
+     $_NOT_                         12
+     $_ORNOT_                       19
+     $_OR_                         125
+     $_SDFFCE_PN0P_                144
+     $_SDFFE_PP0N_                  45
+     $_SDFFE_PP0P_                 115
+     $_SDFF_PP0_                    13
+     $_XNOR_                         4
+     $_XOR_                         60
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module row_pair...
+Found and reported 0 problems.
+
+3. Executing ABC pass (technology mapping using ABC).
+
+3.1. Extracting gate netlist of module `\row_pair' to `<abc-temp-dir>/input.blif'..
+Extracted 719 gates and 1138 wires to a netlist network with 419 inputs and 215 outputs.
+
+3.1.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      434
+ABC RESULTS:        internal signals:      504
+ABC RESULTS:           input signals:      419
+ABC RESULTS:          output signals:      215
+Removing temp directory.
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module row_pair...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== row_pair ===
+
+   Number of wires:               1627
+   Number of wire bits:           2062
+   Number of public wires:          74
+   Number of public wire bits:     495
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                863
+     $_DFFE_PP_                    112
+     $_SDFFCE_PN0P_                144
+     $_SDFFE_PP0N_                  45
+     $_SDFFE_PP0P_                 115
+     $_SDFF_PP0_                    13
+     $lut                          434
+
+6. Executing JSON backend.
+
+End of script. Logfile hash: 20c712ceb2, CPU: user 0.87s system 0.02s, MEM: 19.72 MB peak
+Yosys 0.23 (git sha1 7ce5011c24b)
+Time spent: 50% 2x abc (0 sec), 14% 25x opt_expr (0 sec), ...

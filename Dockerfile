@@ -22,11 +22,16 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY . /app
 
 # 构建期自验证：
-#   1) 两组网页样例 + 额外复位/随机场景的 Icarus 仿真与黄金核对；
-#   2) Yosys 映射 4 输入 LUT，核对无锁存器、最长路径 <=24 级。
-# 产物写入 /app/artifacts，供网页“综合核对”面板读取。
+#   1) 原测光模块 6 组网页/自检样例的 Icarus 仿真与黄金核对（端口/时序保持不变）；
+#   2) 双波段配对模块 6 组场景（8 拍错位/缺行恢复/中途复位/紧接角/随机）仿真核对；
+#   3) 两个模块分别 Yosys 映射 4 输入 LUT：无锁存器、最长路径 <=24 级；
+#      配对模块额外核对像素暂存合计 <=20 字节（设计值恰好 20）。
+# 产物写入 /app/artifacts，供网页“综合核对”面板读取（首页与 /pair 页）。
 RUN python3 sim/run_check.py \
-    && python3 scripts/synth_check.py
+    && python3 sim/run_pair_check.py \
+    && python3 sim/pair_fuzz.py 40 \
+    && python3 scripts/synth_check.py \
+    && python3 scripts/pair_synth_check.py
 
 EXPOSE 8000
 CMD ["python3", "webapp/app.py"]

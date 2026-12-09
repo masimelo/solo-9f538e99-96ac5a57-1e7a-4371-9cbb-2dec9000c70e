@@ -1,0 +1,19 @@
+Yosys LUT4 综合核对报告 — row_pair.v（双波段配对）
+============================================================
+流程: Yosys 0.23 (Debian bookworm) + ABC; flow: read_verilog; synth -top row_pair; abc -lut 4
+像素暂存数组: fifo_a[10]=10B, fifo_b[10]=10B
+像素暂存合计          : 20 字节 (上限 20)  [PASS]
+LUT 单元总数          : 434
+LUT 宽度分布(输入数:个数): {1: 7, 2: 82, 3: 97, 4: 248}
+触发器单元数          : 429
+锁存器单元数          : 0
+Yosys check 问题数    : {'row_pair': 0}
+未映射为 LUT 的组合单元 : 无
+最长组合路径 LUT 级数  : 5 (上限 24)
+
+约束核对:
+  [PASS] 综合后无锁存器
+  [PASS] 组合逻辑全部映射为 <=4 输入 LUT
+  [PASS] 最长组合路径 <= 24 级
+  [PASS] 像素暂存 <= 20 字节
+  [PASS] 总体

@@ -1,6 +1,8 @@
 services:
-  # 网页：选择“连续行 / 行中复位”样例，由容器内 Icarus Verilog 实时仿真，
-  # 浏览器逐拍查看输入、内部流水线与回报，并可下载 VCD。
+  # 网页服务：
+  #   /        原单通道测光 metering（两组样例，端口与回报时序不变）
+  #   /pair    双波段配对 row_pair（8 拍错位 + 缺行恢复 + 中途复位，逐拍查看）
+  # 由容器内 Icarus Verilog 实时仿真，浏览器逐拍查看，可下载 VCD。
   web:
     build: .
     image: metering-metering-web:latest
@@ -18,14 +20,15 @@ services:
       retries: 6
       start_period: 20s
 
-  # 可选：在容器内重跑 Yosys LUT4 综合与深度/锁存器核对，
-  # 结果输出到宿主机 ./artifacts。
+  # 可选：在容器内重跑 Yosys LUT4 综合与深度/锁存器核对
+  #   （metering.v 与 row_pair.v 两个模块，含配对模块 20 字节暂存核对），
+  #   结果输出到宿主机 ./artifacts。
   #   docker compose run --rm synth
   synth:
     build: .
     image: metering-metering-web:latest
     container_name: metering-synth
     profiles: ["synth"]
-    command: ["python3", "scripts/synth_check.py"]
+    command: ["sh", "-c", "python3 scripts/synth_check.py && python3 scripts/pair_synth_check.py"]
     volumes:
       - ./artifacts:/app/artifacts
